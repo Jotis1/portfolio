@@ -13,21 +13,40 @@ export const en: Messages = {
 		faces: { label: "What you want to see", dev: "Development", security: "Cybersecurity" },
 		tools: "What I use",
 		dev: {
-			phrase: "I build web apps from start to finish: the design, the code and where they run.",
 			apps: {
 				heading: "What I have made",
 				screenshot: "The home page of {app}",
 				visit: "Open {app}",
 				demo: {
-					label: "Regula components in use",
-					metric: "Visits",
-					periods: ["Week", "Month", "Year"],
-					period: "Period",
-					goal: "Goal reached",
 					dark: "Dark theme",
 					stop: "Stop and try it",
 					play: "Play",
+					sample: "The figures are made up.",
+					period: "Period",
+					periods: ["Week", "Month", "Year"],
+					points: [
+						["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+						["Wk 1", "Wk 2", "Wk 3", "Wk 4"],
+						["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+					],
+					visits: "Visits",
+					visitors: "Visitors",
+					time: "Average time",
+					bounce: "Bounce rate",
+					evolution: "How visits are going",
+					series: ["This period", "The one before"],
+					source: "Where they come from",
+					devices: ["Phone", "Desktop", "Tablet"],
 				},
+				chat: [
+					"Hi. Story or horror today?",
+					"Horror. With the lights off.",
+					"Last time the scream came before the game's.",
+					"And the cats, sound asleep.",
+					"The only professionals in that house.",
+					"First time I get here before it starts.",
+					"Get comfortable, “almost there” takes a while.",
+				],
 				session: "A game of Mandatum",
 				regula: {
 					name: "Regula",
@@ -77,7 +96,6 @@ export const en: Messages = {
 			},
 		},
 		security: {
-			phrase: "I protect devices, accounts, servers and data. A bit of everything, every day.",
 			figures: {
 				heading: "The figures",
 				items: [
@@ -150,48 +168,6 @@ export const en: Messages = {
 					{
 						title: "Warnings to staff",
 						text: "I explain the scams going around so that nobody needs to be technical to understand them.",
-					},
-				],
-			},
-			triage: {
-				heading: "Your turn",
-				text: "Five made-up alerts, like those of any morning. Decide which ones are real.",
-				real: "It is real",
-				normal: "It is normal",
-				verdict: "What the alert “{alert}” is",
-				right: "Correct",
-				wrong: "Wrong",
-				start: "Pick an alert and decide. The reason will show here.",
-				alerts: [
-					{
-						title: "Sign-in from another country",
-						detail: "An account signs in from a country it has never been in, twenty minutes after doing so from the office.",
-						real: true,
-						why: "Nobody travels that fast. Two places that far apart in twenty minutes is a stolen password until proven otherwise.",
-					},
-					{
-						title: "Admin program on a server",
-						detail: "A remote administration tool runs on a server mid-afternoon, started by the systems team.",
-						real: false,
-						why: "It is the usual tool, at the usual time, run by the right people. It is noted and closed.",
-					},
-					{
-						title: "A command pasted after visiting a site",
-						detail: "Someone opens the run window and pastes a command right after entering a page.",
-						real: true,
-						why: "It is the fake CAPTCHA trick: the site asks you to paste a command to “check you are human”.",
-					},
-					{
-						title: "An installer changes the start-up",
-						detail: "The updater of a well-known program, signed by its maker, adds a start-up entry.",
-						real: false,
-						why: "Updaters do exactly that. Signed, known and expected: normal activity.",
-					},
-					{
-						title: "Forty documents to an outside address",
-						detail: "An account sends forty files with personal data to an outside address in ten minutes.",
-						real: true,
-						why: "There may be an explanation, but that much personal data does not leave without a question. The sending is stopped and the person is asked.",
 					},
 				],
 			},

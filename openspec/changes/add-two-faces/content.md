@@ -36,7 +36,6 @@ GitHub, LinkedIn y correo.
 
 ### La frase
 
-Hago aplicaciones web de principio a fin: el diseño, el código y dónde se despliegan.
 
 ### Cómo trabajo
 
@@ -62,7 +61,6 @@ Next.js, Astro, React, TypeScript, Tailwind CSS, Postgres, Bun, Docker.
 
 ### La frase
 
-Protejo equipos, cuentas, servidores y datos. Me toca un poco de todo, todos los días.
 
 ### Las cifras
 

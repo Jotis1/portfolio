@@ -31,7 +31,7 @@ La portada es una página de Next.js con componentes de Regula 1.0.0-beta.0 y si
 | Bloque | Desarrollo | Ciberseguridad |
 | --- | --- | --- |
 | Lo que se enseña | Las seis aplicaciones, cada una como lo que es (decisión 5) | Las tres cifras en grande, y después «Hasta dónde llego» y «Un día cualquiera» |
-| Pieza propia | La muestra de Regula | El triaje de alertas (decisión 6) |
+| Pieza propia | El panel de Regula y la banda de Scaena | No hay |
 | Cómo trabajo | Lista de cuatro, título y una frase, sin iconos | Lista de nueve áreas, igual |
 | Hechos | No hay | «Cosas que han pasado», cada línea con su `CheckItem` |
 | Con qué | Una fila de `Badge` | Una fila de `Badge` |
@@ -56,22 +56,20 @@ Ahora se distinguen por lo que enseñan y por el fondo de la primera pantalla, q
 
 Se repasaron los 150 componentes de Regula para ver cuáles enseñaban mejor cada aplicación (CPS-005):
 
-- **Regula:** `BrowserFrame` con componentes reales dentro (`ButtonGroup`, `Toggle`, `MetricCard` con `AnimatedNumber` y `ProgressBar`). Se usan solos, que es lo que STA-007 permite en una portada: mientras tanto el marco va con `inert`, hay un botón «Parar y probar», y con movimiento reducido no empieza. Las cifras de la muestra son inventadas y no hablan de nadie.
+- **Regula:** el panel de estadísticas de una web, en un `BrowserFrame` a todo el ancho: cuatro `MetricCard`, una `LineChart` y una `PieChart`, con `ButtonGroup` y `Toggle`. El periodo cambia solo, que es lo que STA-007 permite en una portada: mientras tanto el marco va con `inert`, hay un botón «Parar y probar», y con movimiento reducido no empieza. El tema solo lo cambia quien visita. Las cifras son inventadas y la página lo dice.
 - **Iter, Ornatus y las licencias:** `LinkCard` con su captura en un `LaptopMockup`, una por tema (BKG-003). Una captura no va en `BrowserFrame`.
-- **Scaena:** una `StreamScene` real de «sin directo», siempre en oscuro (CMP-010). Es quieta: la de «empezando» lleva una cuenta atrás.
+- **Scaena:** una banda propia a todo el ancho, siempre en oscuro (CMP-010), con una `StreamScene` y un `ChatBox` inventado al lado. En una tarjeta entre las demás rompía la rejilla. Es quieta: la escena va sin cuenta atrás.
 - **Mandatum:** `Terminal` con una partida real, sacada del juego con la semilla de ejemplo. Va en español en los dos idiomas, porque el juego está en español.
 - Las aplicaciones de la suite llevan su `AppIcon` delante del nombre (BRA-002).
 
-Regula y Mandatum ocupan una fila entera cada una, y las otras cuatro van en una rejilla entre las dos.
+Regula abre a todo el ancho, las tres capturas van en una rejilla, sigue Mandatum y Scaena cierra en su banda.
 
-### 6. El triaje de alertas
+El diseño está en el lienzo «Portafolio jotis.me», hecho con los mismos componentes.
 
-Una bandeja con cinco alertas inventadas pero creíbles. Cada una tiene un `ButtonGroup` con «Es real» y «Es normal». Al decidir, un `Badge` dice si se acertó y un `Alert` al lado explica por qué. El `Alert` está desde el principio, con una pista, para que la bandeja no se mueva (CPS-010).
+### 6. Lo que se probó y se quitó
 
-- Todo con clics y teclado. Nada se mueve solo.
-- Sin puntuación, sin contador y sin premio: es una muestra, no un juego.
-- Los textos no llevan nombres, direcciones ni datos reales.
-- No va en `Table`: una tabla enseña datos y nada más (CMP-002).
+- **Un triaje de alertas inventadas en ciberseguridad.** Parecía un test para niños. Fuera.
+- **Una frase bajo el interruptor, distinta en cada cara.** Un segundo subtítulo que cambia no aportaba nada: el interruptor ya dice qué se ve.
 
 ### 7. Datos
 

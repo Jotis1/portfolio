@@ -138,3 +138,20 @@ Fecha: 2026-12-31. Se leyó la lista entera (150 componentes) buscando qué ense
 - STA-007 pide que el componente que se usa solo «no reciba el foco ni se anuncie», pero ningún componente trae eso: hay que envolverlo en `inert` a mano y montar el botón de parar. Una pieza `Demo` que lo hiciera evitaría que cada app lo resuelva a su manera.
 - `Terminal` necesita 360 px o más: en un móvil estrecho desborda si su caja no tiene `min-width: 0`.
 - No hay `AppIcon` para una app que no es de la suite sin elegir letras y tono a mano (BRA-004), así que dos de las seis aplicaciones van sin icono.
+
+## Rehacer la portada en Design y en código
+
+Fecha: 2026-12-31.
+
+### Bien
+
+- `MetricCard`, `LineChart` y `PieChart` montan un panel de estadísticas creíble sin una línea de estilos propios.
+- La ficha de `ActivityGauge` avisa de que el reparto de un total es cosa de `PieChart`. Evitó un error.
+- La copia de Regula en Claude Design trae los componentes de verdad: el diseño y la web salen iguales.
+
+### Mejorable
+
+- La copia de Design va con los nombres de antes de la beta: `type` en `Tabs` y `Badge` donde la beta usa `variant`, `variant` en `StreamScene` donde usa `type`, y `labels` en las gráficas donde usa `categories`. Con el nombre nuevo, `Tabs` y `Badge` pintan otra variante sin avisar y la gráfica rompe la página entera.
+- `LinkCard` deja 2 px entre el título y la descripción. Con un icono en el título queda pegado, y hay que meter el relleno a mano dentro de `title`.
+- `divide-secondary` y `divide-border-secondary` se parecen a `border-secondary`, pero solo uno pinta el token. El otro saca la raya en el color del texto, y nada avisa.
+- `LineChart` reserva sitio bajo el dibujo para el resultado de medir. En un panel queda un hueco que parece un error.

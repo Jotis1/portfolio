@@ -5,9 +5,7 @@ import { chromium } from "@playwright/test";
 
 /** The apps with a screenshot, and the address of each. */
 export const CAPTURES = {
-	regula: "https://regula.jotis.me/",
 	iter: "https://iter.jotis.me/",
-	scaena: "https://scaena.jotis.me/",
 	ornatus: "https://ornatus.jotis.me/",
 	licences: "https://velacyl-licencias.vercel.app/",
 } as const;

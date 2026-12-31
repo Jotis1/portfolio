@@ -2,15 +2,15 @@
 	"$comment": "Weight per public page, in KiB of gzip, measured with `bun run check:weight` on a production build (PRF-002). `pages` are the pages measured; each type has a `default` limit and may have its own per page. Raising a limit is a change of this file, with its reason in the PR and here.",
 	"pages": ["/", "/en"],
 	"html": {
-		"$comment": "/ measured 21,3 kB (2026-12-31), plus about 10 %. The whole site is this one page; it grew from 17 kB with the Regula demo, the stream scene and the terminal of the development side.",
-		"default": 24
+		"$comment": "/ measured 26,9 kB (2026-12-31), plus about 10 %. The whole site is this one page; it grew from 17 kB with the Regula panel, the stream scene and the terminal of the development side.",
+		"default": 30
 	},
 	"css": {
 		"$comment": "One global sheet, Tailwind with Regula's tokens: 31 kB (2026-12-31), plus about 10 %.",
 		"default": 34
 	},
 	"js": {
-		"$comment": "/ measured 280,4 kB (2026-12-31), plus about 10 %. Most of it is the React and Next runtime and react-aria under Regula's Tabs, Dropdown, Button and Footer.",
-		"default": 308
+		"$comment": "/ measured 311,7 kB (2026-12-31), plus about 5 %. Most of it is the React and Next runtime and react-aria under Regula's components; the charts of the Regula panel add some 10 kB.",
+		"default": 327
 	}
 }

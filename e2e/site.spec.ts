@@ -122,12 +122,12 @@ test("the Regula demo plays alone until it is stopped, and then it can be tried 
 	page,
 }) => {
 	await page.goto("/");
-	const demo = page.locator("[inert]").filter({ hasText: "Visitas" });
+	const demo = page.locator("[data-demo][inert]");
 	await expect(demo).toHaveCount(1);
 	await page.getByRole("button", { name: "Parar y probar" }).click();
 	await expect(demo).toHaveCount(0);
 	await page.getByRole("button", { name: "Semana" }).click();
-	await expect(page.getByText("1.284")).toBeVisible();
+	await expect(page.getByText("1.284").first()).toBeVisible();
 	await page.getByText("Tema oscuro").click();
 	await expect(page.getByRole("switch", { name: "Tema oscuro" })).toBeChecked();
 	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
@@ -140,19 +140,10 @@ test("with reduced motion nothing starts alone", async ({ page }) => {
 	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
 	// More than one turn of the demo
 	await page.clock.runFor(6000);
-	await expect(page.getByText("1.284")).toBeVisible();
-});
-
-test("the triage says whether each verdict is right, and why", async ({ page }) => {
-	await page.goto("/?view=security");
-	const first = page.getByRole("group", { name: /Inicio de sesión desde otro país/ });
-	await expect(page.getByText("Elige una alerta y decide.")).toBeVisible();
-	await first.getByRole("button", { name: "Es normal" }).click();
-	await expect(page.getByText("Fallaste")).toBeVisible();
-	await expect(page.getByText("Nadie viaja tan rápido.")).toBeVisible();
-	await first.getByRole("button", { name: "Es real" }).press("Enter");
-	await expect(page.getByText("Acertaste")).toBeVisible();
-	await expect(first.getByRole("button", { name: "Es real" })).toBeFocused();
+	await expect(page.getByRole("button", { name: "Mes", exact: true })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	);
 });
 
 test("the page does not jump while it loads (PRF-003)", async ({ page }) => {

@@ -1,4 +1,14 @@
-import { AppIcon, Button, LaptopMockup, LinkCard, StreamScene, Terminal } from "@jotis-me/react";
+import {
+	AppIcon,
+	Button,
+	ChatBox,
+	type ChatMessage,
+	Container,
+	LaptopMockup,
+	LinkCard,
+	StreamScene,
+	Terminal,
+} from "@jotis-me/react";
 import { APPS, type App } from "@/data/apps";
 import type { Messages } from "@/data/messages/es";
 import { fill } from "@/lib/messages";
@@ -17,79 +27,121 @@ function AppName({ app, texts }: { app: App; texts: Texts }) {
 	);
 }
 
-/** An app that takes a whole row: what it is on one side and the app itself, in use, on the other (CPS-005). */
-function Featured({ app, texts, children }: { app: App; texts: Texts; children: React.ReactNode }) {
+/** What an app is, and its link, above the app itself in use. */
+function AppIntro({ app, texts, as: Heading }: { app: App; texts: Texts; as: "h2" | "h3" }) {
 	return (
-		<article className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-			<div className="flex flex-col items-start gap-3">
-				<h3 className="font-display text-display-xs font-semibold text-primary">
+		<div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+			<div className="flex max-w-paragraph flex-col gap-2">
+				<Heading className="font-display text-display-xs font-semibold text-primary">
 					<AppName app={app} texts={texts} />
-				</h3>
+				</Heading>
 				<p className="text-pretty text-lg text-tertiary">{texts.apps[app.id].text}</p>
-				{app.href && (
-					<Button hierarchy="link-color" size="lg" href={app.href}>
-						{fill(texts.apps.visit, { app: texts.apps[app.id].name })}
-					</Button>
-				)}
 			</div>
-			{children}
-		</article>
+			{app.href && (
+				<Button hierarchy="link-color" size="lg" href={app.href}>
+					{fill(texts.apps.visit, { app: texts.apps[app.id].name })}
+				</Button>
+			)}
+		</div>
+	);
+}
+
+/** Who says each line of the chat: made-up names, one per message of the catalogue. */
+const CHATTERS: readonly Pick<ChatMessage, "user" | "tone" | "badges">[] = [
+	{ user: "TioBigotes", tone: "sky", badges: ["mod"] },
+	{ user: "lucia_pixel", tone: "pink", badges: ["sub"] },
+	{ user: "marmota_77", tone: "emerald" },
+	{ user: "lucia_pixel", tone: "pink", badges: ["sub"] },
+	{ user: "TioBigotes", tone: "sky", badges: ["mod"] },
+	{ user: "nora_kb", tone: "orange" },
+	{ user: "marmota_77", tone: "emerald" },
+];
+
+/** Scaena in a band of its own: a stream is always dark (CMP-010), and so is its place on the page. */
+function Stage({ app, texts }: { app: App; texts: Texts }) {
+	return (
+		<section className="dark-mode my-10 bg-primary text-primary">
+			<Container className="flex flex-col gap-8 py-16">
+				<AppIntro app={app} texts={texts} as="h2" />
+				{/* A sample of what goes on screen: nothing to read or press for whoever does not see it */}
+				<div aria-hidden inert className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+					<div className="self-start overflow-hidden rounded-2xl border border-secondary">
+						<StreamScene
+							type="starting"
+							headingLevel={3}
+							channel="jotis_1"
+							handle="twitch.tv/jotis_1"
+						/>
+					</div>
+					<div className="relative min-h-90">
+						<div className="absolute inset-0">
+							<ChatBox
+								size="sm"
+								width="100%"
+								height="100%"
+								announce={false}
+								messages={CHATTERS.map((chatter, id) => ({
+									...chatter,
+									id,
+									text: texts.apps.chat[id] ?? "",
+								}))}
+							/>
+						</div>
+					</div>
+				</div>
+			</Container>
+		</section>
 	);
 }
 
 /** The development side: the apps first, each one shown as what it is. */
 export function DevFace({ texts }: { texts: Texts }) {
-	const by = (shown: App["shown"]) => APPS.filter((app) => app.shown === shown);
-	const [regula] = by("live");
-	const [mandatum] = by("terminal");
+	const one = (shown: App["shown"]) => APPS.find((app) => app.shown === shown);
+	const regula = one("live");
+	const scaena = one("scene");
+	const mandatum = one("terminal");
 	return (
 		<>
 			<Section heading={texts.apps.heading}>
-				<div className="flex flex-col gap-12 pt-4">
+				<div className="flex flex-col gap-16 pt-4">
 					{regula && (
-						<Featured app={regula} texts={texts}>
+						<article className="flex flex-col gap-6">
+							<AppIntro app={regula} texts={texts} as="h3" />
 							<RegulaLive texts={texts.apps.demo} />
-						</Featured>
+						</article>
 					)}
-					<ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-						{APPS.filter((app) => app.shown === "capture" || app.shown === "scene").map((app) => (
+					<ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+						{APPS.filter((app) => app.shown === "capture").map((app) => (
 							<LinkCard
 								key={app.id}
 								as="li"
 								href={app.href ?? ""}
-								title={<AppName app={app} texts={texts} />}
+								title={
+									// The card leaves 2 px between the name and the text: too close with an icon
+									<span className="block pb-1.5">
+										<AppName app={app} texts={texts} />
+									</span>
+								}
 								description={texts.apps[app.id].text}
 								preview={
-									app.shown === "scene" ? (
-										// A stream is always dark (CMP-010)
-										<div className="dark-mode flex aspect-[4/3] items-center bg-secondary px-4">
-											<StreamScene
-												type="offline"
-												headingLevel={4}
-												channel="jotis_1"
-												handle="twitch.tv/jotis_1"
-												className="w-full overflow-hidden rounded-md"
-											/>
-										</div>
-									) : (
-										<div className="flex aspect-[4/3] items-center bg-secondary px-4">
-											<LaptopMockup
-												shadow={false}
-												loading="lazy"
-												src={`/images/apps/${app.id}-light.jpg`}
-												srcDark={`/images/apps/${app.id}-dark.jpg`}
-												alt={fill(texts.apps.screenshot, {
-													app: texts.apps[app.id].name,
-												})}
-											/>
-										</div>
-									)
+									<div className="bg-secondary px-8 pt-8 pb-6">
+										<LaptopMockup
+											shadow={false}
+											loading="lazy"
+											src={`/images/apps/${app.id}-light.jpg`}
+											srcDark={`/images/apps/${app.id}-dark.jpg`}
+											alt={fill(texts.apps.screenshot, {
+												app: texts.apps[app.id].name,
+											})}
+										/>
+									</div>
 								}
 							/>
 						))}
 					</ul>
 					{mandatum && (
-						<Featured app={mandatum} texts={texts}>
+						<article className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+							<AppIntro app={mandatum} texts={texts} as="h3" />
 							{/* The game is in Spanish, whatever the language of the page */}
 							<div lang="es">
 								<Terminal
@@ -108,10 +160,11 @@ export function DevFace({ texts }: { texts: Texts }) {
 									]}
 								/>
 							</div>
-						</Featured>
+						</article>
 					)}
 				</div>
 			</Section>
+			{scaena && <Stage app={scaena} texts={texts} />}
 			<Section heading={texts.how.heading}>
 				<TitledList items={texts.how.items} columns={2} />
 			</Section>

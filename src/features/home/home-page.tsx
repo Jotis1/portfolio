@@ -23,11 +23,15 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 		<>
 			<main id="content">
 				<section className="relative isolate overflow-hidden">
-					<BackgroundPattern
-						pattern={face === "dev" ? "grid-check" : "circles"}
-						className="-z-10"
-					/>
-					<Container className="flex flex-col gap-12 pt-6 pb-10">
+					{face === "dev" ? (
+						<BackgroundPattern pattern="grid-check" className="-z-10" />
+					) : (
+						// To the side, so that the circles do not cross the text
+						<div className="absolute inset-y-0 right-0 left-1/2 -z-10">
+							<BackgroundPattern pattern="circles" />
+						</div>
+					)}
+					<Container className="flex flex-col gap-12 pt-6 pb-14">
 						<div className="flex items-center justify-between">
 							<Brand lang={lang} />
 							<PageControls lang={lang} query={query} />
@@ -54,9 +58,6 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 									},
 								]}
 							/>
-							<p className="text-pretty font-display text-display-xs text-primary">
-								{t[face].phrase}
-							</p>
 						</div>
 					</Container>
 				</section>
