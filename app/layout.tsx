@@ -3,15 +3,14 @@ import type { Metadata, Viewport } from 'next';
 import type { PropsWithChildren } from 'react';
 
 // Styles
-import { body, display, mono } from '@/styles/fonts';
 import '@/styles/globals.css';
+
+// Regula
+import { RegulaNext } from '@jotis-me/react/next';
+import { ThemeScript } from '@jotis-me/react/theme';
 
 // Lib
 import { ActiveSectionProvider } from '@/lib/providers/active-section-provider';
-import { ThemeProvider } from '@/lib/providers/theme-provider';
-
-// Utils
-import { cn } from '@/utils/cn';
 
 export const viewport: Viewport = {
     width: 'device-width',
@@ -42,17 +41,20 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: PropsWithChildren) {
-    const fonts = [body.variable, display.variable, mono.variable];
-
     return (
         <html
             lang='en'
-            className={cn(fonts, 'scroll-smooth scrollbar-hide')}
+            className='scroll-smooth scrollbar-hide'
+            // `ThemeScript` changes the class of <html> before React hydrates
+            suppressHydrationWarning
         >
+            <head>
+                <ThemeScript storageKey='jotis-theme' />
+            </head>
             <body className='bg-primary text-tertiary antialiased selection:bg-brand-solid selection:text-primary_on-brand'>
-                <ThemeProvider>
+                <RegulaNext>
                     <ActiveSectionProvider>{children}</ActiveSectionProvider>
-                </ThemeProvider>
+                </RegulaNext>
             </body>
         </html>
     );

@@ -17,9 +17,9 @@ export function Experience() {
             aria-label='Work experience'
         >
             <header className='flex flex-col gap-3 items-center justify-center text-center'>
-                <h1 className='text-display-md font-display font-semibold text-primary'>
+                <h2 className='text-display-md font-display font-semibold text-primary'>
                     My working experience
-                </h1>
+                </h2>
                 <p className='text-xl text-tertiary'>
                     Contributing my knowledge since 2023
                 </p>
@@ -39,8 +39,8 @@ export function Experience() {
                             {!(i === arr.length - 1) && (
                                 <hr
                                     className={cn(
-                                        'h-17 w-px border-0 bg-border-secondary select-none',
-                                        i === 0 && 'w-0.5 bg-border-brand',
+                                        'h-17 w-0 border-0 border-l border-secondary select-none',
+                                        i === 0 && 'border-l-2 border-brand',
                                     )}
                                     aria-hidden='true'
                                     tabIndex={-1}

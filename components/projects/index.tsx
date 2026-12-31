@@ -19,9 +19,9 @@ export function Projects() {
             className='relative w-full py-24 lg:px-8 px-4 flex flex-col gap-16 items-center justify-center bg-brand-primary_alt overflow-x-clip'
         >
             <header className='z-1 flex flex-col gap-3 items-center justify-center text-center'>
-                <h1 className='text-display-md font-display font-semibold text-brand-primary'>
+                <h2 className='text-display-md font-display font-semibold text-brand-primary'>
                     My projects
-                </h1>
+                </h2>
                 <p className='text-xl text-brand-tertiary'>
                     Take a look at my work
                 </p>
@@ -51,7 +51,7 @@ export function Projects() {
                     View my GitHub
                     <GitHubDark className='size-5 *:fill-fg-brand-secondary_alt' />
                 </Link>
-                <HandDrawnArrow className=' sm:size-auto size-32 absolute sm:-left-[calc(100%+10px)] -left-[calc(100%-10px)] top-1/2 sm:-translate-y-5 -translate-y-3.5 trab text-fg-primary' />
+                <HandDrawnArrow className=' sm:size-auto size-32 absolute sm:-left-[calc(100%+10px)] -left-[calc(100%-10px)] top-1/2 sm:-translate-y-5 -translate-y-3.5 text-fg-primary' />
             </div>
             <LinePattern className='absolute top-1/2 left-1/2 -translate-1/2' />
         </section>

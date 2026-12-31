@@ -1,5 +1,8 @@
+'use client';
+
+import { AnimatedNumber } from '@jotis-me/react';
+import { useEffect, useState } from 'react';
 import { data } from '@/lib/data';
-import { NumberTicker } from '../base/animation/number-ticker';
 
 interface StatProps {
     count: number;
@@ -7,36 +10,22 @@ interface StatProps {
 }
 
 function Stat({ count, description }: StatProps) {
+    // `AnimatedNumber` only moves when its value changes, so it starts at zero
+    const [value, setValue] = useState(0);
+    useEffect(() => setValue(count), [count]);
+
     return (
-        <div
-            className='max-w-3xs w-full flex flex-col items-center gap-4 text-center'
-            role='img'
-            aria-label={`${description}: ${count}`}
-        >
-            <NumberTicker
-                value={count}
-                className='text-display-xl font-display font-bold text-brand-tertiary_alt'
-            />
+        <div className='max-w-3xs w-full flex flex-col items-center gap-4 text-center'>
+            <span className='text-display-xl font-display font-bold text-brand-tertiary_alt'>
+                <AnimatedNumber value={value} />
+            </span>
             <div className='text-lg text-primary'>{description}</div>
         </div>
     );
 }
 
-interface HeroStatsData {
-    projectsCount: number;
-    yearsOfExperience: number;
-}
-
-function useHeroStats(): HeroStatsData {
-    const firstDay =
-        data.workExperiences?.[data.workExperiences.length - 1]?.duration.from;
-
-    if (!firstDay || !(firstDay instanceof Date)) {
-        return {
-            projectsCount: data.projects?.length ?? 0,
-            yearsOfExperience: 0,
-        };
-    }
+function yearsSince(firstDay: Date | undefined): number {
+    if (!firstDay) return 0;
 
     const today = new Date();
     let years = today.getFullYear() - firstDay.getFullYear();
@@ -49,23 +38,20 @@ function useHeroStats(): HeroStatsData {
         years--;
     }
 
-    return {
-        projectsCount: data.projects?.length ?? 0,
-        yearsOfExperience: Math.max(0, years),
-    };
+    return Math.max(0, years);
 }
 
 export function HeroStats() {
-    const { projectsCount, yearsOfExperience } = useHeroStats();
+    const firstDay = data.workExperiences?.at(-1)?.duration.from;
 
     return (
         <div className='w-full flex flex-wrap items-center justify-center gap-y-8'>
             <Stat
-                count={projectsCount}
+                count={data.projects?.length ?? 0}
                 description='Projects completed'
             />
             <Stat
-                count={yearsOfExperience}
+                count={yearsSince(firstDay)}
                 description='Years of experience'
             />
         </div>

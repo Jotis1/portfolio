@@ -1,23 +1,19 @@
 'use client';
 
+import { ButtonUtility } from '@jotis-me/react';
+import { useTheme } from '@jotis-me/react/theme';
 import { Moon01, Sun } from '@untitledui/icons';
-import { useTheme } from 'next-themes';
-import { Button } from '@/components/base/button';
 
 export function ThemeButton() {
-    const { theme, setTheme } = useTheme();
+    const [theme, setTheme] = useTheme();
+    const dark = theme === 'dark';
 
     return (
-        <Button
-            size='sm'
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className='text-fg-quaternary'
-        >
-            {theme === 'dark' ? (
-                <Sun className='size-5' />
-            ) : (
-                <Moon01 className='size-5' />
-            )}
-        </Button>
+        <ButtonUtility
+            icon={dark ? Sun : Moon01}
+            label={dark ? 'Light theme' : 'Dark theme'}
+            tooltipPlacement='bottom'
+            onClick={() => setTheme(dark ? 'light' : 'dark')}
+        />
     );
 }

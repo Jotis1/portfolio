@@ -1,3 +1,4 @@
+import { Card } from '@jotis-me/react';
 import { Clock } from '@untitledui/icons';
 import { HandDrawnAccent } from '@/components/assets/hand-drawn-accent';
 import { HandDrawnAccentStart1 } from '@/components/assets/hand-drawn-accent-star-1';
@@ -18,9 +19,10 @@ export function Work({
         : (duration.to as Date).getFullYear().toString();
 
     return (
-        <article
+        <Card
+            as='article'
             className={cn(
-                'relative max-w-lg w-full flex flex-col p-6 bg-primary border border-secondary rounded-2xl',
+                'relative max-w-lg w-full flex flex-col',
                 isCurrent && 'border-2 border-brand',
             )}
             aria-label={`${role} at ${company} from ${fromYear} to ${toYear}`}
@@ -46,10 +48,10 @@ export function Work({
                 </>
             )}
             <header>
-                <h3 className='text-sm font-semibold text-brand-secondary'>
+                <p className='text-sm font-semibold text-brand-secondary'>
                     {company}
-                </h3>
-                <h2 className='text-md font-semibold text-primary'>{role}</h2>
+                </p>
+                <h3 className='text-md font-semibold text-primary'>{role}</h3>
                 <p className='mt-2 mb-5 text-tertiary'>{description}</p>
             </header>
             <span className='flex items-center gap-1.5 text-sm font-semibold text-tertiary'>
@@ -67,6 +69,6 @@ export function Work({
                     </time>
                 )}
             </span>
-        </article>
+        </Card>
     );
 }
