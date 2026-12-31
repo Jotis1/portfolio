@@ -66,3 +66,27 @@ El 31 de diciembre de 2026 se cambiaron los componentes propios de la web antigu
 - **En oscuro, `bg-brand-section` es gris.** Una franja de marca pierde el color al cambiar de tema. Falta saber si es a propósito.
 - **Falta el radio `4xl`** y un token de borde que sirva como fondo, para una línea de 1 px.
 - **No hay marquesina** ni un globo de texto fijo. Se han quedado los propios.
+
+## Aplicar las normas a la web migrada
+
+Versión: `@jotis-me/react` y `@jotis-me/assets` 1.0.0-beta.0. Fecha: 2026-12-31.
+
+### Bien
+
+- Las normas se dejan leer por MCP una a una y dicen qué hay que hacer. Con unas cuarenta salió la lista entera de cambios.
+- axe pasó a la primera en las dos páginas y en los dos temas, solo con componentes y tokens de Regula.
+- `SkipLink`, `ThemeScript` con `nonce` y `Container` encajan sin escribir nada propio.
+- `Footer` en `compact-links` sustituye al pie propio con tres líneas.
+- Los trazos de `@jotis-me/assets/hand-drawn` sirven como máscara CSS, así toman el color del texto y cambian con el tema.
+- Las comprobaciones de Iter (que vienen de Regula) se copian y funcionan: 137 tests suyos pasan aquí.
+
+### Mejorable
+
+- Regula no publica sus comprobaciones. Hay que copiar nueve scripts con sus tests de otro repositorio, y cada copia envejece por su cuenta. Es lo que más tiempo se lleva.
+- Las comprobaciones dan por hecho un monorepo: `check-package-names` revienta sin `workspaces`, `check-dev` exige `turbo run` (STK-005) aunque haya un solo paquete, y hay rutas `apps/web` escritas a mano. STK-005 no dice qué hace un repositorio de una sola aplicación.
+- `check-dev` lee el README con finales de línea de Windows y dice que no tiene comandos. En Linux no pasa.
+- Los scripts traen `biome-ignore` de una regla de Turbo (`noUndeclaredEnvVars`) que sin Turbo sobra y Biome avisa.
+- `@jotis-me/assets/logos` tiene pocos logos de tecnología (faltan TypeScript, Bun, Next.js a color, PostgreSQL, Prisma y más). La lista de tecnologías se quedó en texto para no mezclar dos librerías de logos.
+- STA-003 y STA-007 dejan fuera la cinta de logos y el contador que arranca solo, y Regula no ofrece una alternativa quieta para «muchas tecnologías»: hay que montarla con `Badge`.
+- La página pesa 280 kB de JavaScript en gzip siendo casi todo texto. `Tabs`, `Dropdown`, `Button` y `Footer` arrastran react-aria aunque la página apenas tenga interacción.
+- `Card` no tiene una forma de marcar una tarjeta como «la actual»: se hizo con `className="border-brand"`.

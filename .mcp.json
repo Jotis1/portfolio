@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"regula": {
+			"type": "http",
+			"url": "https://regula.jotis.me/mcp",
+			"alwaysLoad": true
+		}
+	}
+}
