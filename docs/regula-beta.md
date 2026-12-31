@@ -1,0 +1,40 @@
+# Cuaderno de la beta de Regula
+
+Lo que se ha encontrado al usar Regula en una web real. Solo habla de Regula, no de la web.
+
+- **Versión:** `@jotis-me/react` 1.0.0-beta.0
+- **Dónde:** Next.js 16.5.3, React 19.3.1 y Tailwind 4.3.5, con dos idiomas, dos temas y CSP con nonce
+- **Desde:** 31 de diciembre de 2026
+
+Cada nota dice qué se intentó, qué pasó y, si hace falta, qué se propone.
+
+## Funciona bien
+
+- **Puesta en marcha.** Con dos `@import` y cuatro piezas en el layout ya hay letra, colores, tema y enlaces. No hizo falta CSS propio.
+- **Tema claro y oscuro.** `ThemeScript` y `useTheme` funcionan a la primera. No parpadea, admite el nonce de la CSP y conserva lo elegido.
+- **Accesibilidad.** axe no encontró ningún fallo en siete páginas, en claro y en oscuro, sin tocar ningún componente.
+- **CSP estricta.** Ningún componente de los usados choca con una CSP sin `unsafe-inline` en los scripts.
+- **`HeaderNav` en el móvil.** El menú, el botón y las acciones salen solos con `mobileActions`. A 360 px no se desborda nada.
+- **Inglés.** El catálogo `en` traduce los textos de los componentes con una línea. `SkipLink` también lo sigue.
+- **`LinkCard` con `preview`.** Enseñar una app con componentes de verdad, inertes, queda mejor que una captura y sigue el tema.
+- **`appIconSvg`.** El favicon sale de una llamada, sin abrir Figma.
+- **Tipos.** Los comentarios de cada prop bastan para usar un componente sin abrir la web. TypeScript avisó al pasar un `title` con JSX a `Card`.
+- **Recetas y normas del MCP.** La receta `product-home` cambió el diseño: avisa de que un fondo de adorno sobra cuando hay producto que enseñar, y se quitó.
+
+## No funciona
+
+Nada roto hasta ahora.
+
+## Mejorable
+
+- **El `README` del paquete instala otra versión.** Dice `bun add @jotis-me/react`, y eso trae la 0.31.0, porque la beta está en la etiqueta `beta`. El MCP, en cambio, ya describe la 1.0.0-beta.0. Quien siga el README tendrá una versión y leerá la documentación de otra. Propuesta: que el README de la beta diga `@jotis-me/react@beta`.
+- **`LinkCard` no tiene sitio para un icono.** Con un `AppIcon` dentro de `title`, la descripción queda pegada: entre los dos solo hay 2 px. Hubo que añadir un margen a mano. Propuesta: una prop `icon` o `media`.
+- **`LinkCard` y `Card` no se parecen por dentro.** La primera recibe `title` y `description`; la segunda, solo `children`. En un catálogo donde unas tarjetas enlazan y otras no, hay que montar la segunda a mano para que se vean igual.
+- **Los avisos del directo se traducen aparte.** `RegulaMessages` no cambia los textos de `StreamAlert`: hay que pasarle `streamEventsEn` a cada uno. Está documentado y es por peso, pero es fácil olvidarlo y dejar una frase en español.
+- **Falta un selector de tema.** Está `useTheme`, pero el botón con sus tres opciones lo escribe cada app. Propuesta: un componente `ThemeMenu`.
+- **Falta una lista de trayectoria.** `ActivityFeed` es lo más parecido, pero gira en torno al autor de cada hecho. Para una experiencia laboral, con fechas, puesto y texto, se ha hecho con HTML y tokens.
+- **Falta una receta de web personal.** Las más cercanas son `product-home` y `local-business`.
+
+## Por mirar
+
+- **Peso.** Una página sencilla, con `HeaderNav` y `Dropdown`, lleva 235 kB de JavaScript y 30 kB de CSS, comprimidos. Falta medir cuánto es de Regula y cuánto de Next.js y React.
