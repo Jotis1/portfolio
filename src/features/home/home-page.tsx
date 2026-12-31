@@ -29,7 +29,7 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 							<Brand lang={lang} />
 							<PageControls lang={lang} query={query} />
 						</div>
-						<div className="flex max-w-3xl flex-col items-start gap-6 pt-8">
+						<div className="flex max-w-paragraph flex-col items-start gap-6 pt-8">
 							<div className="flex flex-col gap-2 text-primary">
 								<h1 className="text-balance font-display text-display-lg font-semibold lg:text-display-xl">
 									{t.heading}
