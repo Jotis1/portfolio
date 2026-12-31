@@ -90,3 +90,11 @@ Versión: `@jotis-me/react` y `@jotis-me/assets` 1.0.0-beta.0. Fecha: 2026-12-31
 - STA-003 y STA-007 dejan fuera la cinta de logos y el contador que arranca solo, y Regula no ofrece una alternativa quieta para «muchas tecnologías»: hay que montarla con `Badge`.
 - La página pesa 280 kB de JavaScript en gzip siendo casi todo texto. `Tabs`, `Dropdown`, `Button` y `Footer` arrastran react-aria aunque la página apenas tenga interacción.
 - `Card` no tiene una forma de marcar una tarjeta como «la actual»: se hizo con `className="border-brand"`.
+
+## Poner las dependencias al día
+
+Fecha: 2026-12-31.
+
+### Mejorable
+
+- La etiqueta `latest` de npm sigue en 0.31.0 y la beta va aparte. `bun update --latest` baja `@jotis-me/react` y `@jotis-me/assets` de 1.0.0-beta.0 a 0.31.0 sin avisar. Hay que volver a fijar la beta a mano después de cada actualización general.
