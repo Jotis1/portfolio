@@ -23,7 +23,10 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 		<>
 			<main id="content">
 				<section className="relative isolate overflow-hidden">
-					{face === "dev" && <BackgroundPattern pattern="grid-check" className="-z-10" />}
+					<BackgroundPattern
+						pattern={face === "dev" ? "grid-check" : "circles"}
+						className="-z-10"
+					/>
 					<Container className="flex flex-col gap-12 pt-6 pb-10">
 						<div className="flex items-center justify-between">
 							<Brand lang={lang} />
@@ -34,11 +37,7 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 								<h1 className="text-balance font-display text-display-lg font-semibold lg:text-display-xl">
 									{t.heading}
 								</h1>
-								{/* It keeps its place on the security side, so that nothing below moves (CPS-010) */}
-								<Stroke
-									drawing={underline}
-									className={face === "dev" ? "w-40" : "invisible w-40"}
-								/>
+								<Stroke drawing={underline} className="w-40" />
 							</div>
 							<p className="text-pretty text-xl text-tertiary">{t.intro}</p>
 							<Tabs

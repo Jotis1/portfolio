@@ -1,3 +1,20 @@
+## MODIFIED Requirements
+
+### Requirement: Nada se mueve solo
+La portada MUST NOT tener animaciones de adorno. Solo la muestra de Regula puede usarse sola (STA-007): mientras lo hace no recibe el foco ni se anuncia, tiene un botón para pararla y probarla, y con movimiento reducido no empieza.
+
+#### Scenario: Al cargar
+- **WHEN** la cara de ciberseguridad termina de cargar
+- **THEN** no hay ninguna animación en marcha
+
+#### Scenario: Parar la muestra
+- **WHEN** alguien pulsa «Parar y probar» en la muestra de Regula
+- **THEN** la muestra deja de cambiar sola y sus controles se pueden usar
+
+#### Scenario: Movimiento reducido
+- **WHEN** alguien con movimiento reducido abre la portada
+- **THEN** la muestra de Regula está parada
+
 ## REMOVED Requirements
 
 ### Requirement: Contenido de la portada
@@ -36,16 +53,19 @@ La portada SHALL tener dos caras, desarrollo y ciberseguridad, con los mismos bl
 - **WHEN** alguien cambia de cara
 - **THEN** el interruptor no cambia de sitio en la pantalla
 
-### Requirement: La cara de ciberseguridad va en blanco y negro
-La cara de ciberseguridad MUST NOT usar ningún token de color de marca en su contenido. SHALL funcionar en el tema claro y en el oscuro, y el cambio de cara MUST NOT cambiar el tema elegido.
-
-#### Scenario: Tema claro
-- **WHEN** alguien abre la cara de ciberseguridad con el tema claro
-- **THEN** el contenido de la cara es negro y gris sobre blanco, sin índigo
+### Requirement: El tema no depende de la cara
+El cambio de cara MUST NOT cambiar el tema elegido, y las dos caras SHALL funcionar en el tema claro y en el oscuro.
 
 #### Scenario: Tema elegido
 - **WHEN** alguien con el tema claro cambia a la cara de ciberseguridad
 - **THEN** la página sigue en claro
+
+### Requirement: Cada aplicación se enseña como lo que es
+La cara de desarrollo SHALL enseñar Regula con componentes reales en un marco de navegador, las aplicaciones con web pública con una captura por tema, Scaena con una escena de directo real y Mandatum con una sesión real del juego en una terminal.
+
+#### Scenario: Capturas según el tema
+- **WHEN** alguien ve la cara de desarrollo en el tema oscuro
+- **THEN** las capturas son las del tema oscuro de cada aplicación
 
 ### Requirement: Privacidad del contenido
 La portada MUST NOT asociar ningún incidente a una empresa, ni contar de un incidente más que qué fue y cómo acabó. MUST NOT enlazar a un currículum.

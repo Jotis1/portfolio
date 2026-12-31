@@ -30,14 +30,13 @@ La portada es una página de Next.js con componentes de Regula 1.0.0-beta.0 y si
 
 | Bloque | Desarrollo | Ciberseguridad |
 | --- | --- | --- |
-| Lo que se enseña | Regula, Iter y Scaena en `LinkCard`, con su captura en un `LaptopMockup`. Debajo, Ornatus, las licencias y Mandatum como texto | Las tres cifras en grande, y después «Hasta dónde llego» y «Un día cualquiera» |
+| Lo que se enseña | Las seis aplicaciones, cada una como lo que es (decisión 5) | Las tres cifras en grande, y después «Hasta dónde llego» y «Un día cualquiera» |
+| Pieza propia | La muestra de Regula | El triaje de alertas (decisión 6) |
 | Cómo trabajo | Lista de cuatro, título y una frase, sin iconos | Lista de nueve áreas, igual |
-| Hechos | No hay | «Cosas que han pasado» en un `DataList`: qué fue a la izquierda y cómo acabó a la derecha |
+| Hechos | No hay | «Cosas que han pasado», cada línea con su `CheckItem` |
 | Con qué | Una fila de `Badge` | Una fila de `Badge` |
 
-Las listas no llevan tarjetas ni iconos: tres tarjetas de icono, título y frase es justo lo que la receta de portada dice que sobra (CPS-007). Cada sección empieza con un `SectionHeader`.
-
-Las capturas van en un dispositivo y no en `BrowserFrame`, que es para componentes reales (BKG-003). Hay una por tema (`src` y `srcDark`), de 1280 por 800.
+Las listas no llevan tarjetas ni iconos: tres tarjetas de icono, título y frase es justo lo que la receta de portada dice que sobra (CPS-007). Cada sección empieza con un `SectionHeader`. El texto de la primera pantalla mide como mucho el ancho de párrafo de Regula.
 
 ### 3. El interruptor
 
@@ -47,37 +46,45 @@ Se descarta `ButtonGroup`, que no dice cuál está elegida a un lector de pantal
 
 Al cambiar, la primera pantalla no se mueve: la frase y los bloques ocupan el mismo sitio en las dos caras (CPS-010).
 
-### 4. Blanco y negro en ciberseguridad
+### 4. Cómo se distinguen las dos caras
 
-BRA-003 obliga a que la interfaz siga en el índigo de marca, así que la cara de seguridad no puede tener otro color. Lo que sí puede es no usar ninguno:
+Se probó la cara de seguridad en blanco y negro, sin tokens de marca. Quedó plana: sin color y sin letra de código (TYP-001 la reserva para código), solo se distinguía por lo que no llevaba. Jotis decidió devolverle el color.
 
-- Solo tokens neutros. Ningún token `brand` dentro de la cara, y un test lo comprueba.
-- El interruptor es `Tabs` en `button-border`, que marca lo elegido sin color.
-- El fondo de cuadrícula de la primera pantalla y el trazo a mano se quedan solo en desarrollo. En seguridad, fondo liso. El trazo conserva su hueco para que nada se mueva.
+Ahora se distinguen por lo que enseñan y por el fondo de la primera pantalla, que es donde la norma deja poner un patrón (BKG-001): casillas en desarrollo y círculos concéntricos en ciberseguridad. El trazo a mano bajo el nombre es el mismo en las dos.
 
-Funciona en claro y en oscuro, y no se fuerza el tema.
+### 5. Cada aplicación, como lo que es
 
-Se descartó la letra de código para las cifras y el registro: TYP-001 la reserva para código, teclas, identificadores y secretos. Las cifras van en Bricolage, que es lo que la norma da a una cifra destacada.
+Se repasaron los 150 componentes de Regula para ver cuáles enseñaban mejor cada aplicación (CPS-005):
 
-Se descartó forzar el modo oscuro con `dark-mode` en el contenedor. La norma lo permite (COL-001), pero le quita la elección a quien visita.
+- **Regula:** `BrowserFrame` con componentes reales dentro (`ButtonGroup`, `Toggle`, `MetricCard` con `AnimatedNumber` y `ProgressBar`). Se usan solos, que es lo que STA-007 permite en una portada: mientras tanto el marco va con `inert`, hay un botón «Parar y probar», y con movimiento reducido no empieza. Las cifras de la muestra son inventadas y no hablan de nadie.
+- **Iter, Ornatus y las licencias:** `LinkCard` con su captura en un `LaptopMockup`, una por tema (BKG-003). Una captura no va en `BrowserFrame`.
+- **Scaena:** una `StreamScene` real de «sin directo», siempre en oscuro (CMP-010). Es quieta: la de «empezando» lleva una cuenta atrás.
+- **Mandatum:** `Terminal` con una partida real, sacada del juego con la semilla de ejemplo. Va en español en los dos idiomas, porque el juego está en español.
+- Las aplicaciones de la suite llevan su `AppIcon` delante del nombre (BRA-002).
 
-Si en blanco y negro no convence, la salida acordada con Jotis es devolverle el índigo.
+Regula y Mandatum ocupan una fila entera cada una, y las otras cuatro van en una rejilla entre las dos.
 
-### 5. El triaje de alertas
+### 6. El triaje de alertas
 
-Queda fuera de este cambio. Irá en uno propio, cuando las dos caras estén vistas.
+Una bandeja con cinco alertas inventadas pero creíbles. Cada una tiene un `ButtonGroup` con «Es real» y «Es normal». Al decidir, un `Badge` dice si se acertó y un `Alert` al lado explica por qué. El `Alert` está desde el principio, con una pista, para que la bandeja no se mueva (CPS-010).
 
-### 6. Datos
+- Todo con clics y teclado. Nada se mueve solo.
+- Sin puntuación, sin contador y sin premio: es una muestra, no un juego.
+- Los textos no llevan nombres, direcciones ni datos reales.
+- No va en `Table`: una tabla enseña datos y nada más (CMP-002).
 
-`src/data` tiene `apps.ts`, `faces.ts` (las dos caras y sus herramientas) y `jobs.ts`. Los textos de las dos caras viven en los catálogos de cada idioma, y las frases con datos llevan su hueco (`Desde {year}`, LOC-004).
+### 7. Datos
+
+`src/data` tiene `apps.ts` (qué aplicación se enseña y cómo), `faces.ts` (las dos caras y sus herramientas) y `jobs.ts`. Los textos de las dos caras viven en los catálogos de cada idioma, y las frases con datos llevan su hueco (`Desde {year}`, LOC-004).
 
 ## Risks / Trade-offs
 
-- **La cara de seguridad queda sosa al lado de la de desarrollo** → es el riesgo principal, y sin letra de código tiene menos con qué distinguirse. Se decide con las capturas delante.
+- **Algo que se mueve solo en la portada** → es una sola pieza, con su botón para pararla, y un test comprueba que con movimiento reducido no arranca.
 - **Nombrar a Becall y dar cifras de plantilla** → es decisión de Jotis. No se dice el tamaño del equipo de seguridad ni cómo se conectan las sedes.
 - **Capturas que envejecen** → se rehacen con `bun run scripts/capture-apps.ts`.
-- **Iter pide sesión** → su captura es de la portada pública.
+- **La captura de las licencias nombra a la federación** → Jotis lo ha dado por bueno.
+- **Más JavaScript** → el presupuesto de peso de la CI avisa.
 
 ## Open Questions
 
-Ninguna. Las tres que había se cerraron así: el triaje va en un cambio aparte, las capturas siguen el tema y las nueve áreas se ven enteras.
+Ninguna.

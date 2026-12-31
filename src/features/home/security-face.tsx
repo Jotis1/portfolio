@@ -1,8 +1,9 @@
-import { DataList } from "@jotis-me/react";
+import { CheckItem } from "@jotis-me/react";
 import type { Messages } from "@/data/messages/es";
 import { Section, TitledList } from "./section";
+import { Triage } from "./triage";
 
-/** The security side, in black and white: neutral tokens only, no brand colour. */
+/** The security side: what the job covers, a tray to try it and what has happened. */
 export function SecurityFace({ texts }: { texts: Messages["home"]["security"] }) {
 	return (
 		<>
@@ -30,14 +31,20 @@ export function SecurityFace({ texts }: { texts: Messages["home"]["security"] })
 					))}
 				</ol>
 			</Section>
+			<Section heading={texts.triage.heading} text={texts.triage.text}>
+				<Triage texts={texts.triage} />
+			</Section>
 			<Section heading={texts.areas.heading}>
 				<TitledList items={texts.areas.items} columns={3} />
 			</Section>
 			<Section heading={texts.log.heading} text={texts.log.text}>
-				<DataList
-					align="end"
-					items={texts.log.items.map((item) => ({ label: item.what, value: item.end }))}
-				/>
+				<ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+					{texts.log.items.map((item) => (
+						<CheckItem key={item.what} size="sm">
+							<span className="text-secondary">{item.what}</span> {item.end}
+						</CheckItem>
+					))}
+				</ul>
 			</Section>
 		</>
 	);

@@ -108,12 +108,51 @@ test("the language link keeps the side, and an unknown side is development", asy
 	await expect(page.getByRole("heading", { name: "Lo que he hecho" })).toBeVisible();
 });
 
-test("the security side has no brand colour and keeps the chosen theme", async ({ page }) => {
-	await page.emulateMedia({ colorScheme: "light" });
-	await page.goto("/?view=security");
+test("changing side keeps the chosen theme", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "dark" });
+	await page.goto("/");
+	await page.getByRole("button", { name: "Cambiar el tema" }).click();
+	await page.getByRole("menuitemradio", { name: "Claro" }).click();
+	await page.getByRole("link", { name: "Ciberseguridad" }).click();
+	await expect(page).toHaveURL("/?view=security");
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
-	const branded = await page.locator('[data-face="security"] [class*="brand"]').count();
-	expect(branded).toBe(0);
+});
+
+test("the Regula demo plays alone until it is stopped, and then it can be tried (STA-007)", async ({
+	page,
+}) => {
+	await page.goto("/");
+	const demo = page.locator("[inert]").filter({ hasText: "Visitas" });
+	await expect(demo).toHaveCount(1);
+	await page.getByRole("button", { name: "Parar y probar" }).click();
+	await expect(demo).toHaveCount(0);
+	await page.getByRole("button", { name: "Semana" }).click();
+	await expect(page.getByText("1.284")).toBeVisible();
+	await page.getByText("Tema oscuro").click();
+	await expect(page.getByRole("switch", { name: "Tema oscuro" })).toBeChecked();
+	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
+});
+
+test("with reduced motion nothing starts alone", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.clock.install();
+	await page.goto("/");
+	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
+	// More than one turn of the demo
+	await page.clock.runFor(6000);
+	await expect(page.getByText("1.284")).toBeVisible();
+});
+
+test("the triage says whether each verdict is right, and why", async ({ page }) => {
+	await page.goto("/?view=security");
+	const first = page.getByRole("group", { name: /Inicio de sesión desde otro país/ });
+	await expect(page.getByText("Elige una alerta y decide.")).toBeVisible();
+	await first.getByRole("button", { name: "Es normal" }).click();
+	await expect(page.getByText("Fallaste")).toBeVisible();
+	await expect(page.getByText("Nadie viaja tan rápido.")).toBeVisible();
+	await first.getByRole("button", { name: "Es real" }).press("Enter");
+	await expect(page.getByText("Acertaste")).toBeVisible();
+	await expect(first.getByRole("button", { name: "Es real" })).toBeFocused();
 });
 
 test("the page does not jump while it loads (PRF-003)", async ({ page }) => {
@@ -134,8 +173,8 @@ test("the page does not jump while it loads (PRF-003)", async ({ page }) => {
 	expect(shift).toBeLessThan(0.1);
 });
 
-test("nothing moves on its own", async ({ page }) => {
-	await page.goto("/");
+test("nothing moves on its own on the security side", async ({ page }) => {
+	await page.goto("/?view=security");
 	await page.waitForLoadState("networkidle");
 	expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });

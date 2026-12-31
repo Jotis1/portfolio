@@ -17,6 +17,18 @@ export const en: Messages = {
 			apps: {
 				heading: "What I have made",
 				screenshot: "The home page of {app}",
+				visit: "Open {app}",
+				demo: {
+					label: "Regula components in use",
+					metric: "Visits",
+					periods: ["Week", "Month", "Year"],
+					period: "Period",
+					goal: "Goal reached",
+					dark: "Dark theme",
+					stop: "Stop and try it",
+					play: "Play",
+				},
+				session: "A game of Mandatum",
 				regula: {
 					name: "Regula",
 					text: "My design system: rules, styles and components in React and Astro. My apps are built on it.",
@@ -138,6 +150,48 @@ export const en: Messages = {
 					{
 						title: "Warnings to staff",
 						text: "I explain the scams going around so that nobody needs to be technical to understand them.",
+					},
+				],
+			},
+			triage: {
+				heading: "Your turn",
+				text: "Five made-up alerts, like those of any morning. Decide which ones are real.",
+				real: "It is real",
+				normal: "It is normal",
+				verdict: "What the alert “{alert}” is",
+				right: "Correct",
+				wrong: "Wrong",
+				start: "Pick an alert and decide. The reason will show here.",
+				alerts: [
+					{
+						title: "Sign-in from another country",
+						detail: "An account signs in from a country it has never been in, twenty minutes after doing so from the office.",
+						real: true,
+						why: "Nobody travels that fast. Two places that far apart in twenty minutes is a stolen password until proven otherwise.",
+					},
+					{
+						title: "Admin program on a server",
+						detail: "A remote administration tool runs on a server mid-afternoon, started by the systems team.",
+						real: false,
+						why: "It is the usual tool, at the usual time, run by the right people. It is noted and closed.",
+					},
+					{
+						title: "A command pasted after visiting a site",
+						detail: "Someone opens the run window and pastes a command right after entering a page.",
+						real: true,
+						why: "It is the fake CAPTCHA trick: the site asks you to paste a command to “check you are human”.",
+					},
+					{
+						title: "An installer changes the start-up",
+						detail: "The updater of a well-known program, signed by its maker, adds a start-up entry.",
+						real: false,
+						why: "Updaters do exactly that. Signed, known and expected: normal activity.",
+					},
+					{
+						title: "Forty documents to an outside address",
+						detail: "An account sends forty files with personal data to an outside address in ten minutes.",
+						real: true,
+						why: "There may be an explanation, but that much personal data does not leave without a question. The sending is stopped and the person is asked.",
 					},
 				],
 			},

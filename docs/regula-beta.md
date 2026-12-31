@@ -118,3 +118,23 @@ Fecha: 2026-12-31.
 - `SectionHeader` está descrito para ajustes y formularios. Para una sección de contenido de una portada no hay cabecera propia, y su título (`text-lg`) queda pequeño.
 - `get_component` devuelve la ficha entera en una línea de JSON de varios miles de caracteres. Para leer solo la guía o solo las props hay que cortarla a mano.
 - No encontré una pieza para una cifra destacada sin tarjeta. `MetricCard` es una tarjeta, y no la probé: tres cajas seguidas chocaban con la guía de `Card` («si todo va en tarjetas, ninguna separa nada»). Las cifras se quedaron en una lista propia.
+
+## Repaso de todos los componentes para la portada
+
+Fecha: 2026-12-31. Se leyó la lista entera (150 componentes) buscando qué enseñaba mejor cada cosa.
+
+### Bien
+
+- La lista de `list_components` viene agrupada y con una frase por componente: se repasa entera en un rato y salen usos que buscando por nombre no salían (`StreamScene` para Scaena, `Terminal` para un juego de terminal, `CheckItem` para un registro de cosas resueltas).
+- STA-007 da una salida al «nada se mueve solo»: un componente real puede usarse solo en una portada si se puede parar. La muestra de Regula sale de ahí.
+- `BrowserFrame` tiene `theme`, para pintar su interior en oscuro aunque la página esté en claro. La muestra lo usa con un `Toggle` dentro.
+- `StreamScene` se ajusta sola al ancho de su caja, sin `ScaledPreview`.
+- `AppIcon` con `app` trae las letras y el tono de cada aplicación de la suite.
+- `Terminal` distingue comando, salida y aviso con una palabra por línea.
+
+### Mejorable
+
+- El `Toggle` esconde su `input`: en un test hay que pulsar el texto de la etiqueta, no el interruptor. Lo mismo que pasó con `RadioGroup`.
+- STA-007 pide que el componente que se usa solo «no reciba el foco ni se anuncie», pero ningún componente trae eso: hay que envolverlo en `inert` a mano y montar el botón de parar. Una pieza `Demo` que lo hiciera evitaría que cada app lo resuelva a su manera.
+- `Terminal` necesita 360 px o más: en un móvil estrecho desborda si su caja no tiene `min-width: 0`.
+- No hay `AppIcon` para una app que no es de la suite sin elegir letras y tono a mano (BRA-004), así que dos de las seis aplicaciones van sin icono.

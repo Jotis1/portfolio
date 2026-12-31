@@ -15,6 +15,18 @@ export const es = {
 			apps: {
 				heading: "Lo que he hecho",
 				screenshot: "La portada de {app}",
+				visit: "Abrir {app}",
+				demo: {
+					label: "Componentes de Regula en uso",
+					metric: "Visitas",
+					periods: ["Semana", "Mes", "Año"],
+					period: "Periodo",
+					goal: "Objetivo cumplido",
+					dark: "Tema oscuro",
+					stop: "Parar y probar",
+					play: "Reproducir",
+				},
+				session: "Una partida de Mandatum",
 				regula: {
 					name: "Regula",
 					text: "Mi sistema de diseño: normas, estilos y componentes en React y Astro. Es la base de mis aplicaciones.",
@@ -136,6 +148,48 @@ export const es = {
 					{
 						title: "Avisos a la plantilla",
 						text: "Explico los engaños que circulan sin que haga falta ser informático para entenderlo.",
+					},
+				],
+			},
+			triage: {
+				heading: "Prueba tú",
+				text: "Cinco alertas inventadas, como las de cualquier mañana. Decide cuáles son de verdad.",
+				real: "Es real",
+				normal: "Es normal",
+				verdict: "Qué es la alerta «{alert}»",
+				right: "Acertaste",
+				wrong: "Fallaste",
+				start: "Elige una alerta y decide. Aquí verás por qué.",
+				alerts: [
+					{
+						title: "Inicio de sesión desde otro país",
+						detail: "Una cuenta entra desde un país donde nunca ha estado, veinte minutos después de hacerlo desde la oficina.",
+						real: true,
+						why: "Nadie viaja tan rápido. Dos sitios tan lejos en veinte minutos es una contraseña robada hasta que se demuestre lo contrario.",
+					},
+					{
+						title: "Programa de administración en un servidor",
+						detail: "Una herramienta de administración remota se ejecuta en un servidor a media tarde, lanzada por el equipo de sistemas.",
+						real: false,
+						why: "Es la herramienta de siempre, a la hora de siempre y por quien toca. Se anota y se cierra.",
+					},
+					{
+						title: "Un comando pegado tras visitar una web",
+						detail: "Alguien abre la ventana de ejecutar y pega un comando justo después de entrar en una página.",
+						real: true,
+						why: "Es el truco del CAPTCHA falso: la web pide pegar un comando para «comprobar que eres humano».",
+					},
+					{
+						title: "Un instalador cambia el arranque",
+						detail: "El actualizador de un programa conocido, firmado por su fabricante, añade una entrada de inicio.",
+						real: false,
+						why: "Los actualizadores hacen justo eso. Firmado, conocido y esperado: actividad normal.",
+					},
+					{
+						title: "Cuarenta documentos a un correo externo",
+						detail: "Una cuenta envía cuarenta archivos con datos personales a una dirección de fuera en diez minutos.",
+						real: true,
+						why: "Puede tener explicación, pero tantos datos personales no salen sin preguntar. Se frena el envío y se habla con la persona.",
 					},
 				],
 			},
