@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Language: Spanish
+  All artifacts must be written in Spanish.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: jotis.me, the personal site of Jotis. A single page, in Spanish (`/`) and in English (`/en`).
+  Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Bun, Biome and Regula (`@jotis-me/react`).
+  It follows Regula's standards (https://regula.jotis.me/standards/); `bun run check` runs the ones a machine can see.
+  The content lives in `src/data`. Check changes with `bun run lint`, `bun run typecheck`, `bun run test` and `bun run test:e2e`.
+skillsScope: project
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
