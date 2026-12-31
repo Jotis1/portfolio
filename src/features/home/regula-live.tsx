@@ -145,7 +145,7 @@ export function RegulaLive({ texts }: { texts: Messages["home"]["dev"]["apps"]["
 							<Panel title={texts.source}>
 								<PieChart
 									aria-label={texts.source}
-									size={168}
+									size={200}
 									center={<AnimatedNumber value={visits} />}
 									data={DEVICES.map((share, index) => ({
 										name: texts.devices[index] ?? "",

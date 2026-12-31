@@ -34,9 +34,6 @@ GitHub, LinkedIn y correo.
 
 ## 2. Cara de desarrollo
 
-### La frase
-
-
 ### Cómo trabajo
 
 - **Diseño antes de programar.** Primero cómo se ve y cómo se usa. Luego el código.
@@ -58,9 +55,6 @@ GitHub, LinkedIn y correo.
 Next.js, Astro, React, TypeScript, Tailwind CSS, Postgres, Bun, Docker.
 
 ## 3. Cara de ciberseguridad
-
-### La frase
-
 
 ### Las cifras
 
