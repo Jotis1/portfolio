@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Language: Spanish
+  All artifacts must be written in Spanish.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: personal portfolio at jotis.me, a single-page site plus /cv and /wiki/naming-standard.
+  Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Bun, Biome.
+  The site is written in English. Most home page content lives in lib/data, validated with zod.
+  There are no automated tests; check changes with `bun run lint` and `bun run build`.
+skillsScope: project
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
