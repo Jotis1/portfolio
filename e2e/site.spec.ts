@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const PATHS = ["/", "/en"];
+const PATHS = ["/", "/en", "/?view=security", "/en?view=security"];
 
 /** Opens `path` in a theme from the first paint. */
 async function openIn(page: Page, path: string, theme: "light" | "dark") {
@@ -40,11 +40,11 @@ for (const path of PATHS)
 test("each language has its address, and Spanish has no prefix", async ({ page, request }) => {
 	await page.goto("/");
 	await expect(page.locator("html")).toHaveAttribute("lang", "es");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soy Juan M. Cuellar");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soy Jotis");
 	await page.getByRole("link", { name: "English" }).click();
 	await expect(page).toHaveURL("/en");
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("I'm Juan M. Cuellar");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("I'm Jotis");
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.jotis.me/en");
 	await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
 	const old = await request.get("/es", { maxRedirects: 0 });
@@ -83,14 +83,37 @@ test("the chosen theme is kept, whatever the system says", async ({ page }) => {
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 });
 
-test("the side menu marks the section on screen and takes you to it", async ({ page }) => {
-	await page.setViewportSize({ width: 1440, height: 900 });
+test("the two sides share the page, and each has its address", async ({ page }) => {
 	await page.goto("/");
-	const nav = page.getByRole("navigation", { name: "Secciones" });
-	await nav.getByRole("link", { name: "Proyectos" }).click();
-	await expect(page).toHaveURL("/#projects");
-	await expect(page.getByRole("heading", { name: "Mis proyectos" })).toBeInViewport();
-	await expect(nav.getByRole("link", { name: "Proyectos" })).toHaveAttribute("aria-current", "location");
+	const sides = page.getByRole("navigation", { name: "Qué quieres ver" });
+	await expect(sides.getByRole("link", { name: "Desarrollo" })).toHaveAttribute("aria-current", "page");
+	await expect(page.getByRole("heading", { name: "Lo que he hecho" })).toBeVisible();
+	const top = (await sides.boundingBox())?.y;
+	await sides.getByRole("link", { name: "Ciberseguridad" }).click();
+	await expect(page).toHaveURL("/?view=security");
+	await expect(page.getByRole("heading", { name: "Cosas que han pasado" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Lo que he hecho" })).toHaveCount(0);
+	await expect(page.getByRole("heading", { name: "Experiencia" })).toBeVisible();
+	// CPS-010: the switch stays where it was
+	expect((await sides.boundingBox())?.y).toBe(top);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.jotis.me");
+});
+
+test("the language link keeps the side, and an unknown side is development", async ({ page }) => {
+	await page.goto("/?view=security");
+	await page.getByRole("link", { name: "English" }).click();
+	await expect(page).toHaveURL("/en?view=security");
+	await expect(page.getByRole("heading", { name: "Things that have happened" })).toBeVisible();
+	await page.goto("/?view=otra");
+	await expect(page.getByRole("heading", { name: "Lo que he hecho" })).toBeVisible();
+});
+
+test("the security side has no brand colour and keeps the chosen theme", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/?view=security");
+	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
+	const branded = await page.locator('[data-face="security"] [class*="brand"]').count();
+	expect(branded).toBe(0);
 });
 
 test("the page does not jump while it loads (PRF-003)", async ({ page }) => {

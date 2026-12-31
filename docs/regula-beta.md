@@ -98,3 +98,23 @@ Fecha: 2026-12-31.
 ### Mejorable
 
 - La etiqueta `latest` de npm sigue en 0.31.0 y la beta va aparte. `bun update --latest` baja `@jotis-me/react` y `@jotis-me/assets` de 1.0.0-beta.0 a 0.31.0 sin avisar. Hay que volver a fijar la beta a mano después de cada actualización general.
+
+## Las dos caras de la portada
+
+Fecha: 2026-12-31.
+
+### Bien
+
+- `Tabs` con `href` en todos los elementos pasa a ser una `nav` de enlaces con `aria-current`. El interruptor de caras funciona sin JavaScript y cada cara tiene su dirección, sin escribir nada propio.
+- `LaptopMockup` con `src` y `srcDark` cambia la captura con el tema y solo descarga la que se ve.
+- `LinkCard` con `preview` resuelve la tarjeta de aplicación entera, con un solo enlace.
+- `DataList` con `align="end"` sirve tal cual para un registro de «qué pasó y cómo acabó».
+- La receta de portada y las normas de composición se leen por MCP y cambian decisiones: de ahí salió quitar las tarjetas con icono.
+- Las normas corrigieron la propuesta antes de programar: BKG-003 (una captura no va en `BrowserFrame`) y TYP-001 (la letra de código no es para cifras).
+
+### Mejorable
+
+- No hay forma de dar carácter a una parte de la página sin color. BRA-003 fija el índigo y TYP-001 reserva la letra de código, así que una cara «en blanco y negro» solo puede distinguirse por lo que no lleva. Falta una norma o una receta para una misma página con dos registros.
+- `SectionHeader` está descrito para ajustes y formularios. Para una sección de contenido de una portada no hay cabecera propia, y su título (`text-lg`) queda pequeño.
+- `get_component` devuelve la ficha entera en una línea de JSON de varios miles de caracteres. Para leer solo la guía o solo las props hay que cortarla a mano.
+- No encontré una pieza para una cifra destacada sin tarjeta. `MetricCard` es una tarjeta, y no la probé: tres cajas seguidas chocaban con la guía de `Card` («si todo va en tarjetas, ninguna separa nada»). Las cifras se quedaron en una lista propia.

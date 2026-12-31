@@ -5,7 +5,14 @@ import type { SitePath } from "@/lib/site";
 import { ThemeMenu } from "./theme-menu";
 
 /** The other language and the theme. The site has no header, so they sit in a corner of each page. */
-export function PageControls({ lang, path = "/" }: { lang: Lang; path?: SitePath }) {
+interface PageControlsProps {
+	lang: Lang;
+	path?: SitePath;
+	/** What follows the path, such as `?view=security`, so that changing language keeps the view (CPS-013). */
+	query?: string;
+}
+
+export function PageControls({ lang, path = "/", query = "" }: PageControlsProps) {
 	const t = messagesFor(lang);
 	const other = otherLang(lang);
 	return (
@@ -13,7 +20,7 @@ export function PageControls({ lang, path = "/" }: { lang: Lang; path?: SitePath
 			<Button
 				hierarchy="tertiary"
 				size="sm"
-				href={localizedPath(other, path)}
+				href={`${localizedPath(other, path)}${query}`}
 				hrefLang={other}
 				lang={other}
 			>
