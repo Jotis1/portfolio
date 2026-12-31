@@ -32,6 +32,7 @@ export function routeFor(pathname: string): Route {
 	const path = english ? pathname.slice(3) || "/" : pathname;
 	return {
 		rewrite: english ? pathname : `/es${path === "/" ? "" : path}`,
-		found: PATHS.some((known) => known === path),
+		// shortcut: the lab goes away with its route
+		found: PATHS.some((known) => known === path) || /^\/lab\/[abc]$/.test(path),
 	};
 }
