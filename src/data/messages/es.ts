@@ -16,8 +16,8 @@ export const es = {
 				screenshot: "La portada de {app}",
 				visit: "Abrir {app}",
 				demo: {
-					dark: "Tema oscuro",
-					stop: "Parar y probar",
+					title: "Visitas de la web",
+					stop: "Parar",
 					play: "Reproducir",
 					sample: "Las cifras son de muestra.",
 					period: "Periodo",
@@ -97,11 +97,21 @@ export const es = {
 			figures: {
 				heading: "Las cifras",
 				items: [
-					{ value: "4.000", label: "Personas en total, 800 de ellas en España." },
-					{ value: "3", label: "Países: España, Colombia y Perú." },
+					{
+						value: "4.000",
+						label: "Personas en total, 800 de ellas en España.",
+						share: { value: 20, label: "Parte de España" },
+						tags: [],
+					},
+					{
+						value: "3",
+						label: "Países con los que trabajo.",
+						tags: ["España", "Colombia", "Perú"],
+					},
 					{
 						value: "A diario",
 						label: "Alertas. Casi todas acaban siendo actividad normal, pero hay que mirarlas una a una.",
+						tags: ["Equipos", "Cuentas", "Correo", "Red"],
 					},
 				],
 			},
@@ -122,6 +132,20 @@ export const es = {
 			},
 			day: {
 				heading: "Un día cualquiera",
+				inbox: {
+					title: "Bandeja de hoy",
+					sample: "Las alertas son inventadas.",
+					columns: ["Alerta", "Dónde", "Cómo va"],
+					states: { normal: "Actividad normal", blocked: "Bloqueada", review: "En revisión" },
+					rows: [
+						["Inicio de sesión a deshora", "Cuentas"],
+						["Adjunto con macros", "Correo"],
+						["Muchos intentos de contraseña", "Cuentas"],
+						["Programa de acceso remoto", "Equipos"],
+						["Enlace a una web recién creada", "Correo"],
+						["Escaneo de puertos", "Red"],
+					],
+				},
 				items: [
 					"Reviso las alertas de equipos, cuentas, correo y red, y decido cuáles son de verdad.",
 					"Atiendo lo que llega: «me ha llegado este enlace», «¿puedo usar este programa?», «¿esto es de fiar?».",

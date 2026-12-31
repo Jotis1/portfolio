@@ -18,8 +18,8 @@ export const en: Messages = {
 				screenshot: "The home page of {app}",
 				visit: "Open {app}",
 				demo: {
-					dark: "Dark theme",
-					stop: "Stop and try it",
+					title: "Website visits",
+					stop: "Pause",
 					play: "Play",
 					sample: "The figures are made up.",
 					period: "Period",
@@ -99,11 +99,21 @@ export const en: Messages = {
 			figures: {
 				heading: "The figures",
 				items: [
-					{ value: "4,000", label: "People in total, 800 of them in Spain." },
-					{ value: "3", label: "Countries: Spain, Colombia and Peru." },
+					{
+						value: "4,000",
+						label: "People in total, 800 of them in Spain.",
+						share: { value: 20, label: "Share of Spain" },
+						tags: [],
+					},
+					{
+						value: "3",
+						label: "Countries I work with.",
+						tags: ["Spain", "Colombia", "Peru"],
+					},
 					{
 						value: "Daily",
 						label: "Alerts. Nearly all turn out to be normal activity, but each one has to be looked at.",
+						tags: ["Devices", "Accounts", "Email", "Network"],
 					},
 				],
 			},
@@ -124,6 +134,20 @@ export const en: Messages = {
 			},
 			day: {
 				heading: "An ordinary day",
+				inbox: {
+					title: "Today's inbox",
+					sample: "The alerts are made up.",
+					columns: ["Alert", "Where", "Status"],
+					states: { normal: "Normal activity", blocked: "Blocked", review: "In review" },
+					rows: [
+						["Sign-in at an odd hour", "Accounts"],
+						["Attachment with macros", "Email"],
+						["Many password attempts", "Accounts"],
+						["Remote access program", "Devices"],
+						["Link to a brand new website", "Email"],
+						["Port scan", "Network"],
+					],
+				},
 				items: [
 					"I review the alerts from devices, accounts, email and network, and decide which ones are real.",
 					"I deal with what comes in: “I got this link”, “can I use this program?”, “can I trust this?”.",

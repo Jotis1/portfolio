@@ -118,19 +118,23 @@ test("changing side keeps the chosen theme", async ({ page }) => {
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 });
 
-test("the Regula demo plays alone until it is stopped, and then it can be tried (STA-007)", async ({
-	page,
-}) => {
+test("the Regula screen plays alone and can be stopped (STA-007)", async ({ page }) => {
+	await page.clock.install();
 	await page.goto("/");
-	const demo = page.locator("[data-demo][inert]");
-	await expect(demo).toHaveCount(1);
-	await page.getByRole("button", { name: "Parar y probar" }).click();
-	await expect(demo).toHaveCount(0);
-	await page.getByRole("button", { name: "Semana" }).click();
-	await expect(page.getByText("1.284").first()).toBeVisible();
-	await page.getByText("Tema oscuro").click();
-	await expect(page.getByRole("switch", { name: "Tema oscuro" })).toBeChecked();
+	const screen = page.locator("[data-demo][inert]");
+	await expect(page.getByRole("button", { name: "Parar" })).toBeVisible();
+	await page.clock.runFor(3300);
+	await expect(screen.locator('[aria-pressed="true"]')).toHaveText("Año");
+	await page.getByRole("button", { name: "Parar" }).click();
+	await page.clock.runFor(6000);
+	await expect(screen.locator('[aria-pressed="true"]')).toHaveText("Año");
 	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
+});
+
+test("on a phone the Regula screen shrinks whole", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 780 });
+	await page.goto("/");
+	expect((await page.locator("[data-demo]").boundingBox())?.height).toBeLessThan(260);
 });
 
 test("with reduced motion nothing starts alone", async ({ page }) => {
@@ -140,10 +144,7 @@ test("with reduced motion nothing starts alone", async ({ page }) => {
 	await expect(page.getByRole("button", { name: "Reproducir" })).toBeVisible();
 	// More than one turn of the demo
 	await page.clock.runFor(6000);
-	await expect(page.getByRole("button", { name: "Mes", exact: true })).toHaveAttribute(
-		"aria-pressed",
-		"true",
-	);
+	await expect(page.locator('[data-demo] [aria-pressed="true"]')).toHaveText("Mes");
 });
 
 test("the page does not jump while it loads (PRF-003)", async ({ page }) => {

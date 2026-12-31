@@ -1,5 +1,5 @@
 import { Badge, Container, SectionHeader } from "@jotis-me/react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 interface SectionProps {
 	heading: string;
@@ -18,22 +18,40 @@ export function Section({ heading, text, children }: SectionProps) {
 	);
 }
 
-/** Things with a name and a sentence, side by side. Without icons or boxes: the text is all there is (CPS-007). */
+/** A part of the page with a background of its own, from side to side. */
+export function Band({ dark, children }: { dark?: boolean; children: ReactNode }) {
+	return (
+		<section className={`my-10 text-primary ${dark ? "dark-mode bg-primary" : "bg-secondary"}`}>
+			<Container className="py-16">{children}</Container>
+		</section>
+	);
+}
+
+/** Things with a name and a sentence, side by side, with an icon to find each one if there are many. */
 export function TitledList({
 	items,
 	columns,
+	icons,
 }: {
 	items: readonly { title: string; text: string }[];
 	columns: 2 | 3;
+	/** One per item, in the same order. */
+	icons?: readonly ComponentType<{ className?: string; "aria-hidden"?: boolean }>[];
 }) {
 	return (
-		<ul className={`grid gap-x-8 gap-y-6 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
-			{items.map((item) => (
-				<li key={item.title} className="flex flex-col gap-1">
-					<h3 className="text-md font-semibold text-primary">{item.title}</h3>
-					<p className="text-pretty text-md text-tertiary">{item.text}</p>
-				</li>
-			))}
+		<ul className={`grid gap-8 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
+			{items.map((item, index) => {
+				const Icon = icons?.[index];
+				return (
+					<li key={item.title} className="flex flex-col gap-1.5">
+						<h3 className="flex items-center gap-2.5 text-md font-semibold text-primary">
+							{Icon && <Icon aria-hidden className="size-5 shrink-0 text-fg-brand-primary" />}
+							{item.title}
+						</h3>
+						<p className="text-pretty text-md text-tertiary">{item.text}</p>
+					</li>
+				);
+			})}
 		</ul>
 	);
 }

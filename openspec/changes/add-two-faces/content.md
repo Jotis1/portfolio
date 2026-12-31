@@ -59,7 +59,7 @@ Next.js, Astro, React, TypeScript, Tailwind CSS, Postgres, Bun, Docker.
 ### Las cifras
 
 - 4.000 personas en total, 800 de ellas en España.
-- Tres países: España, Colombia y Perú.
+- Tres países con los que trabajo: España, Colombia y Perú.
 - Alertas a diario. Casi todas acaban siendo actividad normal, pero hay que mirarlas una a una.
 
 ### Hasta dónde llego

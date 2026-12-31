@@ -151,7 +151,25 @@ Fecha: 2026-12-31.
 
 ### Mejorable
 
-- La copia de Design va con los nombres de antes de la beta: `type` en `Tabs` y `Badge` donde la beta usa `variant`, `variant` en `StreamScene` donde usa `type`, y `labels` en las gráficas donde usa `categories`. Con el nombre nuevo, `Tabs` y `Badge` pintan otra variante sin avisar y la gráfica rompe la página entera.
+- (Resuelto el mismo día al sincronizar la copia.) La copia de Design iba con los nombres de antes de la beta: `type` en `Tabs` y `Badge` donde la beta usa `variant`, `variant` en `StreamScene` donde usa `type`, y `labels` en las gráficas donde usa `categories`. Con el nombre nuevo, `Tabs` y `Badge` pintan otra variante sin avisar y la gráfica rompe la página entera.
 - `LinkCard` deja 2 px entre el título y la descripción. Con un icono en el título queda pegado, y hay que meter el relleno a mano dentro de `title`.
 - `divide-secondary` y `divide-border-secondary` se parecen a `border-secondary`, pero solo uno pinta el token. El otro saca la raya en el color del texto, y nada avisa.
 - `LineChart` reserva sitio bajo el dibujo para el resultado de medir. En un panel queda un hueco que parece un error.
+
+## El panel a escala y las secciones con más cuerpo
+
+Fecha: 2026-12-31, con la copia de Design ya sincronizada.
+
+### Bien
+
+- `ScaledPreview` convierte un panel de escritorio en una pantalla en miniatura con dos números. Lo hace el CSS, sin medir nada: no hay saltos al cargar.
+- Con la copia sincronizada, los tableros usan los mismos nombres que la web.
+- `Table` pinta estados con color solo con `type: "badge"` en la columna.
+- `interactive={false}` en las gráficas quita también la pista de medir y su hueco.
+
+### Mejorable
+
+- `ScaledPreview` pide `contentHeight` a mano. Si el contenido crece, se corta por abajo sin avisar.
+- `BrowserFrame` sin `url` pone «jotis.me». En una muestra inventada parece una página real del sitio: mejor vacío.
+- El README de la copia de Design habla de las banderas de Untitled UI, pero `Jotis` no las trae: solo los iconos de línea.
+- No hay una pieza para una banda de lado a lado con otro fondo. Se ha hecho una propia con `Container` dentro.

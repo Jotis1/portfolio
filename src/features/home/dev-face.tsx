@@ -3,7 +3,6 @@ import {
 	Button,
 	ChatBox,
 	type ChatMessage,
-	Container,
 	LaptopMockup,
 	LinkCard,
 	StreamScene,
@@ -13,7 +12,7 @@ import { APPS, type App } from "@/data/apps";
 import type { Messages } from "@/data/messages/es";
 import { fill } from "@/lib/messages";
 import { RegulaLive } from "./regula-live";
-import { Section, TitledList } from "./section";
+import { Band, Section, TitledList } from "./section";
 
 type Texts = Messages["home"]["dev"];
 
@@ -60,8 +59,8 @@ const CHATTERS: readonly Pick<ChatMessage, "user" | "tone" | "badges">[] = [
 /** Scaena in a band of its own: a stream is always dark (CMP-010), and so is its place on the page. */
 function Stage({ app, texts }: { app: App; texts: Texts }) {
 	return (
-		<section className="dark-mode my-10 bg-primary text-primary">
-			<Container className="flex flex-col gap-8 py-16">
+		<Band dark>
+			<div className="flex flex-col gap-8">
 				<AppIntro app={app} texts={texts} as="h2" />
 				{/* A sample of what goes on screen: nothing to read or press for whoever does not see it */}
 				<div aria-hidden inert className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -89,8 +88,8 @@ function Stage({ app, texts }: { app: App; texts: Texts }) {
 						</div>
 					</div>
 				</div>
-			</Container>
-		</section>
+			</div>
+		</Band>
 	);
 }
 

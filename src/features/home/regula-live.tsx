@@ -8,7 +8,7 @@ import {
 	LineChart,
 	MetricCard,
 	PieChart,
-	Toggle,
+	ScaledPreview,
 } from "@jotis-me/react";
 import { PauseCircle, PlayCircle } from "@untitledui/icons";
 import { type ReactNode, useEffect, useState } from "react";
@@ -45,6 +45,9 @@ const PERIODS = [
 /** How the visits split between phone, desktop and tablet. */
 const DEVICES = [0.58, 0.36, 0.06] as const;
 
+/** The height of the panel at its real width, which the shrunk one keeps in proportion. */
+const HEIGHT = 660;
+
 const PERCENT = { style: "percent" } as const;
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
@@ -62,15 +65,13 @@ function Panel({ title, className, children }: { title: string; className?: stri
 }
 
 /**
- * The figures of a website, made with real Regula components in a browser frame. They use themselves until someone
- * stops them, and then they can be tried (STA-007): while they play they take no focus and are not announced, and
- * with reduced motion they never start.
+ * The figures of a website, made with real Regula components. It is a screen to look at, painted at the width of a
+ * desktop and shrunk whole to the room there is, so nothing in it can be pressed or read out: on a phone its buttons
+ * would be too small. It changes period alone, can be stopped, and with reduced motion it never starts (STA-007).
  */
 export function RegulaLive({ texts }: { texts: Messages["home"]["dev"]["apps"]["demo"] }) {
 	const [playing, setPlaying] = useState(false);
 	const [period, setPeriod] = useState(1);
-	// Only whoever visits changes the theme: such a large panel turning dark alone is too much
-	const [dark, setDark] = useState(false);
 	const figures = PERIODS[period] ?? PERIODS[0];
 	const visits = sum(figures.visits);
 	const change = (index: number) => <AnimatedNumber value={figures.changes[index] ?? 0} format={PERCENT} />;
@@ -86,75 +87,78 @@ export function RegulaLive({ texts }: { texts: Messages["home"]["dev"]["apps"]["
 
 	return (
 		<div className="flex flex-col gap-3">
-			<div inert={playing} aria-hidden={playing} data-demo>
-				<BrowserFrame variant="minimal" url="regula.jotis.me" theme={dark ? "dark" : "light"}>
-					<div className="flex flex-col gap-4 bg-primary p-4 lg:p-6">
-						<div className="flex flex-wrap items-center justify-between gap-3">
-							<ButtonGroup
-								aria-label={texts.period}
-								size="sm"
-								value={String(period)}
-								onChange={(value: string) => setPeriod(Number(value))}
-								items={texts.periods.map((label, index) => ({ value: String(index), label }))}
-							/>
-							<Toggle label={texts.dark} checked={dark} onChange={setDark} />
-						</div>
-						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-							<MetricCard
-								label={texts.visits}
-								value={<AnimatedNumber value={visits} />}
-								change={change(0)}
-								chart={[...figures.visits]}
-							/>
-							<MetricCard
-								label={texts.visitors}
-								value={<AnimatedNumber value={figures.visitors} />}
-								change={change(1)}
-								chart={[8, 8, 9, 10, 9, 11, 12]}
-							/>
-							{/* On a phone two figures are enough: the charts are what is worth the space */}
-							<MetricCard
-								className="max-sm:hidden"
-								label={texts.time}
-								value={figures.time}
-								change={change(2)}
-								chart={[5, 6, 5, 6, 7, 7, 8]}
-							/>
-							<MetricCard
-								className="max-sm:hidden"
-								label={texts.bounce}
-								value={<AnimatedNumber value={figures.bounce} format={PERCENT} />}
-								change={change(3)}
-								trend="down"
-								goodWhen="down"
-								chart={[9, 8, 8, 7, 7, 6, 6]}
-							/>
-						</div>
-						<div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
-							<Panel title={texts.evolution} className="lg:col-span-2">
-								<LineChart
-									aria-label={texts.evolution}
-									height={260}
-									categories={[...(texts.points[period] ?? [])]}
-									series={[
-										{ name: texts.series[0] ?? "", data: [...figures.visits] },
-										{ name: texts.series[1] ?? "", data: [...figures.before] },
-									]}
-								/>
-							</Panel>
-							<Panel title={texts.source}>
-								<PieChart
-									aria-label={texts.source}
-									size={200}
-									center={<AnimatedNumber value={visits} />}
-									data={DEVICES.map((share, index) => ({
-										name: texts.devices[index] ?? "",
-										value: Math.round(visits * share),
+			<div inert aria-hidden data-demo>
+				<BrowserFrame variant="minimal" url="regula.jotis.me">
+					<ScaledPreview width={1214} contentHeight={HEIGHT}>
+						<div className="flex flex-col gap-4 bg-primary p-6">
+							<div className="flex items-center justify-between">
+								<p className="text-lg font-semibold text-primary">{texts.title}</p>
+								<ButtonGroup
+									aria-label={texts.period}
+									size="sm"
+									value={String(period)}
+									items={texts.periods.map((label, index) => ({
+										value: String(index),
+										label,
 									}))}
 								/>
-							</Panel>
+							</div>
+							<div className="grid grid-cols-4 gap-4">
+								<MetricCard
+									label={texts.visits}
+									value={<AnimatedNumber value={visits} />}
+									change={change(0)}
+									chart={[...figures.visits]}
+								/>
+								<MetricCard
+									label={texts.visitors}
+									value={<AnimatedNumber value={figures.visitors} />}
+									change={change(1)}
+									chart={[8, 8, 9, 10, 9, 11, 12]}
+								/>
+								<MetricCard
+									label={texts.time}
+									value={figures.time}
+									change={change(2)}
+									chart={[5, 6, 5, 6, 7, 7, 8]}
+								/>
+								<MetricCard
+									label={texts.bounce}
+									value={<AnimatedNumber value={figures.bounce} format={PERCENT} />}
+									change={change(3)}
+									trend="down"
+									goodWhen="down"
+									chart={[9, 8, 8, 7, 7, 6, 6]}
+								/>
+							</div>
+							<div className="grid grid-cols-3 gap-4">
+								<Panel title={texts.evolution} className="col-span-2">
+									<LineChart
+										aria-label={texts.evolution}
+										height={280}
+										interactive={false}
+										categories={[...(texts.points[period] ?? [])]}
+										series={[
+											{ name: texts.series[0] ?? "", data: [...figures.visits] },
+											{ name: texts.series[1] ?? "", data: [...figures.before] },
+										]}
+									/>
+								</Panel>
+								<Panel title={texts.source}>
+									<PieChart
+										aria-label={texts.source}
+										size={200}
+										interactive={false}
+										center={<AnimatedNumber value={visits} />}
+										data={DEVICES.map((share, index) => ({
+											name: texts.devices[index] ?? "",
+											value: Math.round(visits * share),
+										}))}
+									/>
+								</Panel>
+							</div>
 						</div>
-					</div>
+					</ScaledPreview>
 				</BrowserFrame>
 			</div>
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-2">

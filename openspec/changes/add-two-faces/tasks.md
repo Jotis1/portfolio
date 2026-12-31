@@ -16,4 +16,5 @@
 
 - [x] 3.1 Tests del navegador: cambio de cara, enlace directo, valor desconocido, la muestra de Regula, movimiento reducido, 360 px y axe en las dos caras y los dos temas
 - [x] 3.2 `bun run lint`, `typecheck`, `test`, `check` y `check:weight`
-- [ ] 3.3 Jotis revisa las capturas de las dos caras en claro, oscuro y móvil antes de fusionar
+- [x] 3.3 Rehacer las secciones más sobrias y el panel de Regula a escala, primero en el lienzo y después en la web
+- [ ] 3.4 Jotis revisa las capturas de las dos caras en claro, oscuro y móvil antes de fusionar
