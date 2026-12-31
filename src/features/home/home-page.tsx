@@ -1,18 +1,16 @@
-import { Button, Container } from "@jotis-me/react";
-import { ArrowRight, Mail01 } from "@untitledui/icons";
+import { AppIcon, Button, Container } from "@jotis-me/react";
+import { Mail01 } from "@untitledui/icons";
 import Image from "next/image";
 import { AppList } from "@/components/app-list";
-import { JOBS } from "@/data/jobs";
-import { formatPeriod } from "@/lib/dates";
+import { APPS } from "@/data/apps";
 import { type Lang, localizedPath } from "@/lib/lang";
 import { messagesFor } from "@/lib/messages";
 import { CONTACT } from "@/lib/site";
+import { Story } from "./story";
 
-/** Whoever comes in wants to know who Jotis is and what he has built: both are in the first screen (CPS-001). */
+/** Who Jotis is and the way into the apps are in the first screen (CPS-001); the story comes below. */
 export function HomePage({ lang }: { lang: Lang }) {
-	const messages = messagesFor(lang);
-	const t = messages.home;
-	const [job] = JOBS;
+	const t = messagesFor(lang).home;
 	return (
 		<>
 			<Container className="flex flex-col-reverse gap-8 pt-8 pb-12 md:flex-row md:items-center md:justify-between lg:gap-16 lg:pt-12">
@@ -34,6 +32,22 @@ export function HomePage({ lang }: { lang: Lang }) {
 							{t.write}
 						</Button>
 					</div>
+					<ul className="flex flex-wrap gap-x-6 gap-y-3 pt-2">
+						{APPS.map(
+							(app) =>
+								app.url && (
+									<li key={app.id}>
+										<a
+											href={app.url}
+											className="flex items-center gap-2 rounded-sm text-md font-semibold text-secondary outline-none hover:underline focus-visible:shadow-focus-ring"
+										>
+											<AppIcon app={app.id} size={32} label="" />
+											{app.name}
+										</a>
+									</li>
+								),
+						)}
+					</ul>
 				</div>
 				<div className="relative w-28 shrink-0 overflow-hidden rounded-2xl md:w-64 lg:w-72">
 					<Image
@@ -48,40 +62,29 @@ export function HomePage({ lang }: { lang: Lang }) {
 				</div>
 			</Container>
 
-			<Container as="section" aria-labelledby="apps" className="flex flex-col gap-6 pb-16 lg:pb-24">
-				<h2 id="apps" className="font-display text-display-xs font-semibold text-primary">
-					{t.appsHeading}
-				</h2>
-				<AppList lang={lang} />
+			<Container className="flex flex-col gap-12 pt-12 pb-20 lg:gap-16 lg:pt-20 lg:pb-32">
+				<p className="font-display text-display-sm font-semibold text-primary lg:text-display-lg">
+					{t.storyHeading}
+				</p>
+				<Story lang={lang} />
 			</Container>
 
 			<div className="bg-secondary">
-				<Container className="grid gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
-					<section aria-labelledby="now" className="flex flex-col items-start gap-4">
-						<h2 id="now" className="font-display text-display-xs font-semibold text-primary">
-							{t.nowHeading}
-						</h2>
-						<div className="flex flex-col gap-1">
-							<p className="text-pretty text-lg font-semibold text-primary">{job.role[lang]}</p>
-							<p className="text-md text-tertiary">
-								{job.company}, {formatPeriod(job, lang, messages.experience.present)}
-							</p>
-						</div>
-						<Button
-							hierarchy="link-color"
-							size="lg"
-							iconTrailing={ArrowRight}
-							href={localizedPath(lang, "/experience")}
+				<Container
+					as="section"
+					aria-labelledby="apps"
+					className="flex flex-col gap-10 py-16 lg:py-24"
+				>
+					<div className="flex flex-col gap-2">
+						<h2
+							id="apps"
+							className="font-display text-display-md font-semibold text-primary lg:text-display-lg"
 						>
-							{t.seeExperience}
-						</Button>
-					</section>
-					<section aria-labelledby="about" className="flex flex-col gap-4">
-						<h2 id="about" className="font-display text-display-xs font-semibold text-primary">
-							{t.aboutHeading}
+							{t.appsHeading}
 						</h2>
-						<p className="max-w-paragraph text-pretty text-lg text-tertiary">{t.about}</p>
-					</section>
+						<p className="text-lg text-tertiary">{t.appsText}</p>
+					</div>
+					<AppList lang={lang} />
 				</Container>
 			</div>
 

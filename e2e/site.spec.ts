@@ -91,9 +91,28 @@ test("the first screen says who Jotis is and shows an app", async ({ page }) => 
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/");
 	await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
-	const iter = page.getByRole("link", { name: /^Iter/ });
+	const iter = page.getByRole("link", { name: /^Iter/ }).first();
 	await expect(iter).toBeInViewport({ ratio: 1 });
 	await expect(iter).toHaveAttribute("href", "https://iter.jotis.me");
+});
+
+test("the story lets you change the colour of the whole page", async ({ page }) => {
+	await page.goto("/");
+	const apps = page.getByRole("link", { name: "Ver las aplicaciones" });
+	const colour = () => apps.evaluate((link) => getComputedStyle(link).backgroundColor);
+	const before = await colour();
+	await page.getByRole("button", { name: "Naranja" }).click();
+	await expect.poll(colour).toBe("rgb(194, 65, 12)");
+	await page.getByRole("button", { name: "Índigo" }).click();
+	await expect.poll(colour).toBe(before);
+});
+
+test("the question of the story says whether the answer is right", async ({ page }) => {
+	await page.goto("/");
+	await page.getByText("36 °C", { exact: true }).click({ timeout: 5000 });
+	await expect(page.getByRole("status").filter({ hasText: "No es esa" })).toBeVisible();
+	await page.getByText("38,5 °C", { exact: true }).click({ timeout: 5000 });
+	await expect(page.getByRole("status").filter({ hasText: "Eso es" })).toBeVisible();
 });
 
 test("the menu of a phone leads to the sections", async ({ page }) => {

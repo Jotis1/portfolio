@@ -18,6 +18,9 @@ Cada nota dice qué se intentó, qué pasó y, si hace falta, qué se propone.
 - **Inglés.** El catálogo `en` traduce los textos de los componentes con una línea. `SkipLink` también lo sigue.
 - **`LinkCard` con `preview`.** Enseñar una app con componentes de verdad, inertes, queda mejor que una captura y sigue el tema.
 - **`appIconSvg`.** El favicon sale de una llamada, sin abrir Figma.
+- **`brandCss`.** Cambia el color de marca de una página ya abierta, en claro y en oscuro, con una llamada y un `<style>`. Los componentes no se enteran, y cargado con `import()` no pesa hasta que se usa.
+- **`Terminal`.** Las líneas se escriben por lo que son (`command`, `task`, `warning`), sin dibujar nada a mano.
+- **`ProgressSteps` en vertical.** Aunque es para procesos, cuenta bien un ascenso: puestos anteriores hechos y el actual marcado.
 - **Tipos.** Los comentarios de cada prop bastan para usar un componente sin abrir la web. TypeScript avisó al pasar un `title` con JSX a `Card`.
 - **Recetas y normas del MCP.** La receta `product-home` cambió el diseño: avisa de que un fondo de adorno sobra cuando hay producto que enseñar, y se quitó.
 
@@ -32,6 +35,8 @@ Nada roto hasta ahora.
 - **`LinkCard` y `Card` no se parecen por dentro.** La primera recibe `title` y `description`; la segunda, solo `children`. En un catálogo donde unas tarjetas enlazan y otras no, hay que montar la segunda a mano para que se vean igual.
 - **Los avisos del directo se traducen aparte.** `RegulaMessages` no cambia los textos de `StreamAlert`: hay que pasarle `streamEventsEn` a cada uno. Está documentado y es por peso, pero es fácil olvidarlo y dejar una frase en español.
 - **Falta un selector de tema.** Está `useTheme`, pero el botón con sus tres opciones lo escribe cada app. Propuesta: un componente `ThemeMenu`.
+- **`ButtonGroup` se corta en el móvil.** Con cuatro opciones de una palabra, a 390 px la última quedó a medias y nada avisaba de que se podía deslizar. Se dejaron tres. Propuesta: un difuminado en el borde cortado.
+- **Falta una línea de tiempo.** La portada cuenta una historia por fechas, y la línea, los puntos y las columnas se han hecho a mano.
 - **Falta una lista de trayectoria.** `ActivityFeed` es lo más parecido, pero gira en torno al autor de cada hecho. Para una experiencia laboral, con fechas, puesto y texto, se ha hecho con HTML y tokens.
 - **Falta una receta de web personal.** Las más cercanas son `product-home` y `local-business`.
 

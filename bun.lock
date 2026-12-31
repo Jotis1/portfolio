@@ -6,6 +6,7 @@
       "name": "me.jotis.portfolio",
       "dependencies": {
         "@jotis-me/react": "1.0.0-beta.0",
+        "@jotis-me/tokens": "1.0.0-beta.0",
         "@untitledui/icons": "0.0.23",
         "next": "^16.5.3",
         "react": "^19.3.1",

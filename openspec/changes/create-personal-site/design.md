@@ -67,11 +67,11 @@ SEC-012 pide una CSP sin `unsafe-inline`, con el nonce en `proxy.ts`. Con nonce,
 
 La lista de la experiencia es HTML propio con los tokens de Regula. `ActivityFeed` no sirve: gira en torno al autor de cada hecho, y aquí siempre sería el mismo.
 
-### D6. Portada: las aplicaciones mandan
+### D6. Portada: una historia que acaba en las aplicaciones
 
-La primera pantalla junta la presentación con las aplicaciones. Es lo único de la página que no valdría para otra persona cambiándole el nombre (CPS-009). Después van la experiencia y el contacto. Hay un solo botón principal, que lleva a `/apps`.
+Lo pidió Jotis al ver la primera versión, que era corta y no contaba nada. Arriba siguen su nombre, a qué se dedica y los enlaces a las aplicaciones. Debajo va su trayectoria en una línea de tiempo de siete capítulos, y al final, las aplicaciones y el contacto.
 
-Los 40 logotipos se quitan: una lista así no dice qué sabe hacer nadie.
+No hay fotos de aquellas épocas, así que cada capítulo enseña una pieza de Regula: una conversación, código, una consola, un test que se contesta. En el de Regula se cambia el color de toda la página con `brandCss`, que solo se descarga al elegir un color.
 
 ### D7. Icono del sitio
 

@@ -23,6 +23,7 @@
 
 - [x] 4.1 Escribir los datos de aplicaciones, experiencia y enlaces en `src/data/`, en los dos idiomas y con sus esquemas. Comprobar con tests que falla una aplicación abierta sin `https` y una fecha con formato incorrecto
 - [x] 4.2 Hacer la portada. Comprobar los escenarios de `home-page`, con el nombre, la dedicación y una aplicación visibles a 1440 por 900 sin desplazarse
+- [x] 4.7 Convertir la portada en una historia por capítulos, como pidió Jotis al ver la primera versión. Comprobar con Playwright el cambio de color y el test
 - [ ] 4.3 Enseñar la portada a Jotis en una vista previa, en móvil y ordenador, en claro y en oscuro. Comprobar que da el visto bueno al diseño antes de seguir
 - [x] 4.4 Hacer `/apps` con el mismo diseño. Comprobar con Playwright los escenarios de `app-hub`, y con un test de componente las tarjetas de acceso privado y en desarrollo
 - [x] 4.5 Hacer `/experience`. Comprobar los escenarios de `work-experience`, con las fechas en los dos idiomas y con `TZ=America/Los_Angeles`

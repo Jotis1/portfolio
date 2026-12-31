@@ -13,7 +13,7 @@ export interface Job {
 }
 
 /** Newest first. */
-export const JOBS: readonly [Job, ...Job[]] = [
+export const JOBS: readonly [Job, Job, ...Job[]] = [
 	{
 		company: "Becall",
 		role: {
