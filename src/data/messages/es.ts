@@ -6,7 +6,24 @@ export const es = {
 		title: "Jotis - desarrollo y ciberseguridad",
 		description:
 			"Soy Jotis. Programo desde los quince años y ahora también me dedico a la ciberseguridad. Aquí están las dos cosas.",
-		heading: "Soy Jotis",
+		heading: "Soy Jotis.",
+		claim: "Hago aplicaciones y freno ataques.",
+		chat: {
+			you: "Tú",
+			sample: "Conversación inventada. Si me escribes, contesto yo.",
+			dev: [
+				"Necesito leer un Markdown sin subirlo a ningún sitio.",
+				"Para eso hice Ornatus. Arrastras el archivo y no sale de tu navegador.",
+				"¿Y si lo que necesito no existe?",
+				"Entonces lo hago. A veces, antes de que me lo pidan.",
+			],
+			security: [
+				"Me ha llegado este enlace. ¿Es de fiar?",
+				"No lo abras. Lo miro yo.",
+				"Creo que ya le he dado...",
+				"Tranquilidad. Cierro tus sesiones y cambiamos la contraseña. Has hecho bien en decirlo.",
+			],
+		},
 		intro: "Programo desde los quince años y ahora también me dedico a la ciberseguridad. Aquí están las dos cosas.",
 		faces: { label: "Qué quieres ver", dev: "Desarrollo", security: "Ciberseguridad" },
 		tools: "Con qué",

@@ -40,11 +40,11 @@ for (const path of PATHS)
 test("each language has its address, and Spanish has no prefix", async ({ page, request }) => {
 	await page.goto("/");
 	await expect(page.locator("html")).toHaveAttribute("lang", "es");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soy Jotis");
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("Soy Jotis.");
 	await page.getByRole("link", { name: "English" }).click();
 	await expect(page).toHaveURL("/en");
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("I'm Jotis");
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("I'm Jotis.");
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.jotis.me/en");
 	await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
 	const old = await request.get("/es", { maxRedirects: 0 });
@@ -173,6 +173,19 @@ test("the contact is on the first screen of a phone, and the long list opens", a
 	await expect(last).toBeHidden();
 	await page.getByText("Ver las otras 6").click();
 	await expect(last).toBeVisible();
+});
+
+test("each language has its own image to share", async ({ page, request }) => {
+	for (const [path, lang] of [
+		["/", "es"],
+		["/en", "en"],
+	] as const) {
+		await page.goto(path);
+		const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+		const { pathname, search } = new URL(image ?? "");
+		expect(pathname).toBe(`/images/share-${lang}.jpg`);
+		expect((await request.get(pathname + search)).headers()["content-type"]).toBe("image/jpeg");
+	}
 });
 
 test("nothing moves on its own on the security side", async ({ page }) => {

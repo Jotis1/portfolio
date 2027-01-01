@@ -13,6 +13,7 @@ import { type Lang, localizedPath } from "@/lib/lang";
 import { fill, messagesFor } from "@/lib/messages";
 import { CONTACT } from "@/lib/site";
 import { DevFace } from "./dev-face";
+import { HeroChat } from "./hero-chat";
 import { Band, Milestones, Section, Tools } from "./section";
 import { SecurityFace } from "./security-face";
 import { Stroke } from "./stroke";
@@ -39,44 +40,48 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 							<Brand lang={lang} />
 							<PageControls lang={lang} query={query} />
 						</div>
-						<div className="flex max-w-paragraph flex-col items-start gap-6 pt-8">
-							<div className="flex flex-col gap-2 text-primary">
-								<h1 className="text-balance font-display text-display-lg font-semibold lg:text-display-xl">
-									{t.heading}
-								</h1>
-								<Stroke drawing={underline} className="w-40" />
-							</div>
-							<p className="text-pretty text-xl text-tertiary">{t.intro}</p>
-							<Tabs
-								aria-label={t.faces.label}
-								variant="button-border"
-								size="md"
-								value={face}
-								items={[
-									{ id: "dev", label: t.faces.dev, href: home },
-									{
-										id: "security",
-										label: t.faces.security,
-										href: `${home}?view=${SECURITY_VIEW}`,
-									},
-								]}
-							/>
-							<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-								<Button
-									hierarchy="secondary"
+						<div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 pt-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+							<div className="flex max-w-paragraph flex-col items-start gap-6">
+								<div className="flex flex-col gap-2 text-primary">
+									<h1 className="text-balance font-display text-display-lg font-semibold lg:text-display-xl">
+										<span className="block">{t.heading}</span>
+										<span className="block">{t.claim}</span>
+									</h1>
+									<Stroke drawing={underline} className="w-40" />
+								</div>
+								<p className="text-pretty text-xl text-tertiary">{t.intro}</p>
+								<Tabs
+									aria-label={t.faces.label}
+									variant="button-border"
 									size="md"
-									iconLeading={Mail01}
-									href={`mailto:${CONTACT.email}`}
-								>
-									{contact.write}
-								</Button>
-								<Button hierarchy="link-gray" size="md" href={CONTACT.github}>
-									GitHub
-								</Button>
-								<Button hierarchy="link-gray" size="md" href={CONTACT.linkedin}>
-									LinkedIn
-								</Button>
+									value={face}
+									items={[
+										{ id: "dev", label: t.faces.dev, href: home },
+										{
+											id: "security",
+											label: t.faces.security,
+											href: `${home}?view=${SECURITY_VIEW}`,
+										},
+									]}
+								/>
+								<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+									<Button
+										hierarchy="secondary"
+										size="md"
+										iconLeading={Mail01}
+										href={`mailto:${CONTACT.email}`}
+									>
+										{contact.write}
+									</Button>
+									<Button hierarchy="link-gray" size="md" href={CONTACT.github}>
+										GitHub
+									</Button>
+									<Button hierarchy="link-gray" size="md" href={CONTACT.linkedin}>
+										LinkedIn
+									</Button>
+								</div>
 							</div>
+							<HeroChat texts={t.chat} face={face} />
 						</div>
 					</Container>
 				</section>
