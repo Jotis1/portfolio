@@ -165,6 +165,16 @@ test("the page does not jump while it loads (PRF-003)", async ({ page }) => {
 	expect(shift).toBeLessThan(0.1);
 });
 
+test("the contact is on the first screen of a phone, and the long list opens", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/?view=security");
+	await expect(page.getByRole("link", { name: "Escríbeme" })).toBeInViewport();
+	const last = page.getByText("El correo, caído tras una migración de DNS.");
+	await expect(last).toBeHidden();
+	await page.getByText("Ver las otras 6").click();
+	await expect(last).toBeVisible();
+});
+
 test("nothing moves on its own on the security side", async ({ page }) => {
 	await page.goto("/?view=security");
 	await page.waitForLoadState("networkidle");

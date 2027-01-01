@@ -21,6 +21,7 @@ bun run check                       # las normas de Regula que una máquina pued
 ## Cambiar el contenido
 
 - Experiencia: `src/data/jobs.ts`
-- Proyectos: `src/data/projects.ts`
-- Tecnologías: `src/data/skills.ts`
+- Aplicaciones: `src/data/apps.ts`
+- Herramientas de cada cara: `src/data/faces.ts`
+- Iconos de las listas: `src/data/icons.ts`
 - Textos: `src/data/messages/es.ts` y `en.ts`
