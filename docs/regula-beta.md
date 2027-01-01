@@ -6,6 +6,8 @@ Lo que se ha encontrado al usar Regula en una web real. Solo habla de Regula, no
 - **Dónde:** Next.js 16.5.3, React 19.3.1 y Tailwind 4.3.5, con dos idiomas, dos temas y CSP con nonce
 - **Desde:** 31 de diciembre de 2026
 
+El resumen ordenado y comprobado está en [regula-beta-report.md](regula-beta-report.md).
+
 Cada nota dice qué se intentó, qué pasó y, si hace falta, qué se propone.
 
 ## Funciona bien
