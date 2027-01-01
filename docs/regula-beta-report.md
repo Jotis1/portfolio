@@ -73,6 +73,14 @@ Esta parte es opinión de quien diseñó la web, con los enunciados leídos en e
 
 La idea de fondo: casi todo está escrito para las aplicaciones de la suite, que tienen que parecerse. Una web personal tiene que hacer lo contrario, y Regula no dice qué normas se aflojan ahí.
 
+**Qué parte fue de las normas y qué parte de quien diseñó.** El primer diseño salió muy sobrio, y no todo es culpa de Regula. Lo hizo una IA (Claude), que leyó los consejos como prohibiciones:
+
+- La receta dice que sobran las tarjetas de icono, título y frase «que no enseñan nada». Se entendió que sobraban todas, y también los iconos de las listas.
+- La receta avisa de que es «un punto de partida, no una norma», y COL-002 y CPS-007 son recomendaciones (`should`). Se trataron como obligatorias.
+- Ante la duda se quitó, porque quitar nunca incumple nada y decorar sí puede.
+
+Lo último interesa a Regula: muchas normas dicen qué evitar y pocas dicen cuándo una página se ha quedado corta. Una IA que las siga al pie de la letra acabará casi siempre en lo soso. Propuesta: una norma o una lista de repaso para páginas de presentación que también avise de eso, por ejemplo cuando hay varias secciones seguidas de solo texto.
+
 ### Parecen demasiado estrictas para una web de presentación
 
 31. **El color: BRA-003, COL-002 y TYP-001 juntas.** Una a una tienen sentido. Juntas dejan un índigo, casi todo gris y una sola letra con carácter.
