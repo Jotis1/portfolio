@@ -1,35 +1,21 @@
-import { Badge, BrowserFrame, Card, CheckItem, ProgressBar, ScaledPreview, Table } from "@jotis-me/react";
 import {
-	Announcement01,
-	ClipboardCheck,
-	File06,
-	Key01,
-	Lock01,
-	SearchLg,
-	ShieldTick,
-	Target04,
-	Zap,
-} from "@untitledui/icons";
+	Badge,
+	BrowserFrame,
+	Card,
+	CheckItem,
+	Disclosure,
+	ProgressBar,
+	ScaledPreview,
+	Table,
+} from "@jotis-me/react";
+import { ICONS } from "@/data/icons";
 import type { Messages } from "@/data/messages/es";
+import { ALERT_STATES } from "@/data/samples";
+import { fill } from "@/lib/messages";
 import { Band, Section, TitledList } from "./section";
 
 type Texts = Messages["home"]["security"];
 
-/** One per area of the catalogue, in its order. */
-const AREA_ICONS = [
-	SearchLg,
-	ShieldTick,
-	Target04,
-	Key01,
-	Lock01,
-	ClipboardCheck,
-	Zap,
-	File06,
-	Announcement01,
-] as const;
-
-/** How each alert of the sample ends, in the order of the catalogue. */
-const STATES = ["normal", "blocked", "review", "normal", "blocked", "normal"] as const;
 const STATE_COLORS = { normal: "gray", blocked: "success", review: "warning" } as const;
 
 /** An inbox of made-up alerts, at the size of a screen and shrunk whole. A sample: nothing to press or read out. */
@@ -49,7 +35,7 @@ function Inbox({ texts }: { texts: Texts["day"]["inbox"] }) {
 									{ key: "state", label: state, type: "badge" },
 								]}
 								rows={texts.rows.map(([alert, place], index) => {
-									const id = STATES[index] ?? "normal";
+									const id = ALERT_STATES[index] ?? "normal";
 									return {
 										id: String(index),
 										what: alert,
@@ -64,6 +50,22 @@ function Inbox({ texts }: { texts: Texts["day"]["inbox"] }) {
 			</div>
 			<p className="text-sm text-tertiary">{texts.sample}</p>
 		</div>
+	);
+}
+
+/** How many of the things that have happened are seen without opening the rest. */
+const LOG_SHOWN = 5;
+
+/** What happened and how it ended, one line each. */
+function Log({ items }: { items: Texts["log"]["items"] }) {
+	return (
+		<ul className="flex flex-col gap-4">
+			{items.map((item) => (
+				<CheckItem key={item.what} size="md">
+					<span className="font-medium text-primary">{item.what}</span> {item.end}
+				</CheckItem>
+			))}
+		</ul>
 	);
 }
 
@@ -106,7 +108,7 @@ export function SecurityFace({ texts }: { texts: Texts }) {
 				</ul>
 			</Section>
 			<Section heading={texts.reach.heading} text={texts.reach.text}>
-				<TitledList items={texts.reach.items} columns={3} />
+				<TitledList items={texts.reach.items} columns={3} icons={ICONS.reach} />
 			</Section>
 			<Band dark>
 				<div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
@@ -124,7 +126,7 @@ export function SecurityFace({ texts }: { texts: Texts }) {
 				</div>
 			</Band>
 			<Section heading={texts.areas.heading}>
-				<TitledList items={texts.areas.items} columns={3} icons={AREA_ICONS} />
+				<TitledList items={texts.areas.items} columns={3} icons={ICONS.areas} />
 			</Section>
 			<Band>
 				<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
@@ -132,13 +134,18 @@ export function SecurityFace({ texts }: { texts: Texts }) {
 						<h2 className="font-display text-display-xs font-semibold">{texts.log.heading}</h2>
 						<p className="text-pretty text-lg text-tertiary">{texts.log.text}</p>
 					</div>
-					<ul className="flex flex-col gap-4">
-						{texts.log.items.map((item) => (
-							<CheckItem key={item.what} size="md">
-								<span className="font-medium text-primary">{item.what}</span> {item.end}
-							</CheckItem>
-						))}
-					</ul>
+					<div className="flex flex-col gap-4">
+						<Log items={texts.log.items.slice(0, LOG_SHOWN)} />
+						<Disclosure
+							size="md"
+							divider={false}
+							title={fill(texts.log.more, {
+								count: String(texts.log.items.length - LOG_SHOWN),
+							})}
+						>
+							<Log items={texts.log.items.slice(LOG_SHOWN)} />
+						</Disclosure>
+					</div>
 				</div>
 			</Band>
 		</>

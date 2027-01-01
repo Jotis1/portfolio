@@ -1,5 +1,7 @@
-import { Badge, Container, SectionHeader } from "@jotis-me/react";
-import type { ComponentType, ReactNode } from "react";
+import { Badge, Card, Container, FeaturedIcon, SectionHeader } from "@jotis-me/react";
+import type { ComponentProps, ReactNode } from "react";
+
+type Icon = ComponentProps<typeof FeaturedIcon>["icon"];
 
 interface SectionProps {
 	heading: string;
@@ -27,7 +29,7 @@ export function Band({ dark, children }: { dark?: boolean; children: ReactNode }
 	);
 }
 
-/** Things with a name and a sentence, side by side, with an icon to find each one if there are many. */
+/** Things with a name and a sentence, side by side, each with its icon. */
 export function TitledList({
 	items,
 	columns,
@@ -36,22 +38,62 @@ export function TitledList({
 	items: readonly { title: string; text: string }[];
 	columns: 2 | 3;
 	/** One per item, in the same order. */
-	icons?: readonly ComponentType<{ className?: string; "aria-hidden"?: boolean }>[];
+	icons: readonly Icon[];
 }) {
 	return (
 		<ul className={`grid gap-8 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
-			{items.map((item, index) => {
-				const Icon = icons?.[index];
-				return (
-					<li key={item.title} className="flex flex-col gap-1.5">
-						<h3 className="flex items-center gap-2.5 text-md font-semibold text-primary">
-							{Icon && <Icon aria-hidden className="size-5 shrink-0 text-fg-brand-primary" />}
-							{item.title}
-						</h3>
+			{items.map((item, index) => (
+				<li key={item.title} className="flex gap-4">
+					<FeaturedIcon
+						icon={icons[index]}
+						variant="modern"
+						color="gray"
+						size="md"
+						className="shrink-0"
+					/>
+					<div className="flex min-w-0 flex-col gap-1">
+						<h3 className="text-md font-semibold text-primary">{item.title}</h3>
 						<p className="text-pretty text-md text-tertiary">{item.text}</p>
-					</li>
-				);
-			})}
+					</div>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+/** Jobs or studies: one card each, all as tall as the tallest of their row. */
+export function Milestones({
+	items,
+	icons,
+}: {
+	items: readonly { title: string; place: string; detail: string; now?: boolean }[];
+	/** One per item, in the same order. */
+	icons: readonly Icon[];
+}) {
+	return (
+		<ul className="grid gap-4 md:grid-cols-2 lg:gap-6">
+			{items.map((item, index) => (
+				<Card key={item.title} as="li">
+					<div className="flex gap-4">
+						<FeaturedIcon icon={icons[index]} color="brand" size="lg" className="shrink-0" />
+						<div className="flex min-w-0 flex-col items-start gap-1">
+							<h3 className="text-pretty text-md font-semibold text-primary sm:text-lg">
+								{item.title}
+							</h3>
+							<p className="text-md text-tertiary">{item.place}</p>
+							<Badge
+								variant="pill"
+								size="md"
+								color={item.now ? "success" : "gray"}
+								dot={item.now}
+								className="mt-2"
+							>
+								{item.detail}
+							</Badge>
+						</div>
+					</div>
+				</Card>
+			))}
 		</ul>
 	);
 }

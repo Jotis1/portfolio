@@ -173,3 +173,18 @@ Fecha: 2026-12-31, con la copia de Design ya sincronizada.
 - `BrowserFrame` sin `url` pone «jotis.me». En una muestra inventada parece una página real del sitio: mejor vacío.
 - El README de la copia de Design habla de las banderas de Untitled UI, pero `Jotis` no las trae: solo los iconos de línea.
 - No hay una pieza para una banda de lado a lado con otro fondo. Se ha hecho una propia con `Container` dentro.
+
+## Experiencia, formación y listas
+
+Fecha: 2027-01-01.
+
+### Bien
+
+- `FeaturedIcon` da cuerpo a una lista sin meterla en cajas.
+- `Disclosure` pliega una lista larga sin JavaScript y el navegador anuncia si está abierta.
+- `Card` con `as="li"` deja las tarjetas de una fila del mismo alto solo con la rejilla.
+
+### Mejorable
+
+- `FeaturedIcon` con `color="brand"` es un tinte suave en claro y un morado macizo en oscuro. Uno suelto queda bien, nueve seguidos pesan más que el texto. En las listas va `modern` en gris.
+- No hay una pieza para un trabajo o un estudio (título, sitio, años, estado). `TeamMemberCard` es de personas y `ProgressSteps`, de procesos. Se ha montado con `Card`, `FeaturedIcon` y `Badge`.

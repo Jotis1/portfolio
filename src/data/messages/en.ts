@@ -3,7 +3,7 @@ import type { Messages } from "./es";
 export const en: Messages = {
 	language: { label: "Español", name: "Leer esta página en español" },
 	theme: { label: "Change theme", system: "System", light: "Light", dark: "Dark" },
-	contact: { email: "Email", github: "GitHub profile", linkedin: "LinkedIn profile" },
+	contact: { email: "Email", write: "Email me" },
 	home: {
 		title: "Jotis - development and cybersecurity",
 		description:
@@ -198,6 +198,7 @@ export const en: Messages = {
 			log: {
 				heading: "Things that have happened",
 				text: "No details, and not all in the same place. What it was and how it ended.",
+				more: "See the other {count}",
 				items: [
 					{
 						what: "An email account compromised by phishing.",
@@ -241,13 +242,23 @@ export const en: Messages = {
 				{
 					title: "Vocational master's degree in Cybersecurity in IT Environments",
 					place: "Universae",
+					detail: "Vocational training",
 				},
 				{
 					title: "Double qualification in Web and Multiplatform Application Development",
 					place: "Universae",
+					detail: "Vocational training",
 				},
-				{ title: "CrowdStrike Certified Falcon Responder (CCFR)", place: "" },
-				{ title: "Preparing for the CISSP", place: "" },
+				{
+					title: "CrowdStrike Certified Falcon Responder (CCFR)",
+					place: "CrowdStrike",
+					detail: "Certification",
+				},
+				{
+					title: "Certified Information Systems Security Professional (CISSP)",
+					place: "ISC2",
+					detail: "In preparation",
+				},
 			],
 		},
 		about: {

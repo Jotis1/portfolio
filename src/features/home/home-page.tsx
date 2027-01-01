@@ -1,22 +1,25 @@
 import underline from "@jotis-me/assets/hand-drawn/underline-01.svg";
-import { BackgroundPattern, Container, Tabs } from "@jotis-me/react";
+import { BackgroundPattern, Button, Container, Tabs } from "@jotis-me/react";
+import { Mail01 } from "@untitledui/icons";
 import Image from "next/image";
 import { Brand } from "@/components/brand";
 import { PageControls } from "@/components/page-controls";
 import { SiteFooter } from "@/components/site-footer";
 import { type Face, SECURITY_VIEW, TOOLS } from "@/data/faces";
+import { ICONS } from "@/data/icons";
 import { JOBS } from "@/data/jobs";
 import { yearOf } from "@/lib/dates";
 import { type Lang, localizedPath } from "@/lib/lang";
 import { fill, messagesFor } from "@/lib/messages";
+import { CONTACT } from "@/lib/site";
 import { DevFace } from "./dev-face";
-import { Band, Section, Tools } from "./section";
+import { Band, Milestones, Section, Tools } from "./section";
 import { SecurityFace } from "./security-face";
 import { Stroke } from "./stroke";
 
 /** The whole site in one page: who Jotis is, one of his two jobs at a time, and what both share. */
 export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
-	const t = messagesFor(lang).home;
+	const { home: t, contact } = messagesFor(lang);
 	const home = localizedPath(lang, "/");
 	const query = face === "security" ? `?view=${SECURITY_VIEW}` : "";
 	return (
@@ -58,6 +61,22 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 									},
 								]}
 							/>
+							<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+								<Button
+									hierarchy="secondary"
+									size="md"
+									iconLeading={Mail01}
+									href={`mailto:${CONTACT.email}`}
+								>
+									{contact.write}
+								</Button>
+								<Button hierarchy="link-gray" size="md" href={CONTACT.github}>
+									GitHub
+								</Button>
+								<Button hierarchy="link-gray" size="md" href={CONTACT.linkedin}>
+									LinkedIn
+								</Button>
+							</div>
 						</div>
 					</Container>
 				</section>
@@ -65,40 +84,29 @@ export function HomePage({ lang, face }: { lang: Lang; face: Face }) {
 				<div data-face={face}>
 					{face === "dev" ? <DevFace texts={t.dev} /> : <SecurityFace texts={t.security} />}
 					<Section heading={t.tools}>
-						<Tools names={TOOLS[face]} />
+						<Tools
+							names={TOOLS[face].map((name) => (typeof name === "string" ? name : name[lang]))}
+						/>
 					</Section>
 				</div>
 
-				<div className="mx-auto grid max-w-container lg:grid-cols-2">
-					<Section heading={t.experience.heading}>
-						<ol className="flex flex-col gap-6">
-							{JOBS.map((job) => (
-								<li key={job.from}>
-									<p className="text-sm text-tertiary">
-										{job.to
-											? fill(t.experience.range, {
-													from: yearOf(job.from),
-													to: yearOf(job.to),
-												})
-											: fill(t.experience.since, { year: yearOf(job.from) })}
-									</p>
-									<h3 className="text-lg font-semibold text-primary">{job.role[lang]}</h3>
-									<p className="text-md text-tertiary">{job.company}</p>
-								</li>
-							))}
-						</ol>
-					</Section>
-					<Section heading={t.education.heading}>
-						<ul className="flex flex-col gap-4">
-							{t.education.items.map((item) => (
-								<li key={item.title}>
-									<h3 className="text-md font-semibold text-primary">{item.title}</h3>
-									{item.place && <p className="text-md text-tertiary">{item.place}</p>}
-								</li>
-							))}
-						</ul>
-					</Section>
-				</div>
+				<Section heading={t.experience.heading}>
+					<Milestones
+						icons={ICONS.jobs}
+						items={JOBS.map((job) => ({
+							title: job.role[lang],
+							place: job.company,
+							detail: job.to
+								? fill(t.experience.range, { from: yearOf(job.from), to: yearOf(job.to) })
+								: fill(t.experience.since, { year: yearOf(job.from) }),
+							now: !job.to,
+						}))}
+					/>
+				</Section>
+
+				<Section heading={t.education.heading}>
+					<Milestones icons={ICONS.education} items={t.education.items} />
+				</Section>
 
 				<Band>
 					<div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between lg:gap-16">

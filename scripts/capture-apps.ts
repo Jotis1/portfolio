@@ -2,13 +2,7 @@
 // `LaptopMockup` and more than twice its slot. They are public pages, opened without a session.
 // Usage: bun run scripts/capture-apps.ts   (writes public/images/apps/<app>-<theme>.jpg)
 import { chromium } from "@playwright/test";
-
-/** The apps with a screenshot, and the address of each. */
-export const CAPTURES = {
-	iter: "https://iter.jotis.me/",
-	ornatus: "https://ornatus.jotis.me/",
-	licences: "https://velacyl-licencias.vercel.app/",
-} as const;
+import { APPS } from "../src/data/apps";
 
 if (import.meta.main) {
 	const browser = await chromium.launch();
@@ -18,11 +12,12 @@ if (import.meta.main) {
 			colorScheme: theme,
 			reducedMotion: "reduce",
 		});
-		for (const [app, url] of Object.entries(CAPTURES)) {
+		for (const { id, href } of APPS.filter((app) => app.shown === "capture")) {
+			if (!href) continue;
 			const page = await context.newPage();
-			await page.goto(url, { waitUntil: "networkidle" });
+			await page.goto(href, { waitUntil: "networkidle" });
 			await page.screenshot({
-				path: `public/images/apps/${app}-${theme}.jpg`,
+				path: `public/images/apps/${id}-${theme}.jpg`,
 				type: "jpeg",
 				quality: 82,
 			});

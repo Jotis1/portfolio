@@ -1,7 +1,7 @@
 export const es = {
 	language: { label: "English", name: "Read this page in English" },
 	theme: { label: "Cambiar el tema", system: "Sistema", light: "Claro", dark: "Oscuro" },
-	contact: { email: "Correo", github: "Perfil de GitHub", linkedin: "Perfil de LinkedIn" },
+	contact: { email: "Correo", write: "Escríbeme" },
 	home: {
 		title: "Jotis - desarrollo y ciberseguridad",
 		description:
@@ -196,6 +196,7 @@ export const es = {
 			log: {
 				heading: "Cosas que han pasado",
 				text: "Sin detalles y no todas en el mismo sitio. Qué fue y cómo acabó.",
+				more: "Ver las otras {count}",
 				items: [
 					{
 						what: "Una cuenta de correo comprometida por phishing.",
@@ -239,13 +240,22 @@ export const es = {
 		education: {
 			heading: "Formación",
 			items: [
-				{ title: "Máster de FP en Ciberseguridad en Entornos TI", place: "Universae" },
+				{ title: "Máster de FP en Ciberseguridad en Entornos TI", place: "Universae", detail: "FP" },
 				{
 					title: "Doble titulación en Desarrollo de Aplicaciones Web y Multiplataforma",
 					place: "Universae",
+					detail: "FP",
 				},
-				{ title: "CrowdStrike Certified Falcon Responder (CCFR)", place: "" },
-				{ title: "Preparando el CISSP", place: "" },
+				{
+					title: "CrowdStrike Certified Falcon Responder (CCFR)",
+					place: "CrowdStrike",
+					detail: "Certificación",
+				},
+				{
+					title: "Certified Information Systems Security Professional (CISSP)",
+					place: "ISC2",
+					detail: "En preparación",
+				},
 			],
 		},
 		about: {

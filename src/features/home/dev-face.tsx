@@ -1,15 +1,8 @@
-import {
-	AppIcon,
-	Button,
-	ChatBox,
-	type ChatMessage,
-	LaptopMockup,
-	LinkCard,
-	StreamScene,
-	Terminal,
-} from "@jotis-me/react";
+import { AppIcon, Button, ChatBox, LaptopMockup, LinkCard, StreamScene, Terminal } from "@jotis-me/react";
 import { APPS, type App } from "@/data/apps";
+import { ICONS } from "@/data/icons";
 import type { Messages } from "@/data/messages/es";
+import { CHATTERS } from "@/data/samples";
 import { fill } from "@/lib/messages";
 import { RegulaLive } from "./regula-live";
 import { Band, Section, TitledList } from "./section";
@@ -44,17 +37,6 @@ function AppIntro({ app, texts, as: Heading }: { app: App; texts: Texts; as: "h2
 		</div>
 	);
 }
-
-/** Who says each line of the chat: made-up names, one per message of the catalogue. */
-const CHATTERS: readonly Pick<ChatMessage, "user" | "tone" | "badges">[] = [
-	{ user: "TioBigotes", tone: "sky", badges: ["mod"] },
-	{ user: "lucia_pixel", tone: "pink", badges: ["sub"] },
-	{ user: "marmota_77", tone: "emerald" },
-	{ user: "lucia_pixel", tone: "pink", badges: ["sub"] },
-	{ user: "TioBigotes", tone: "sky", badges: ["mod"] },
-	{ user: "nora_kb", tone: "orange" },
-	{ user: "marmota_77", tone: "emerald" },
-];
 
 /** Scaena in a band of its own: a stream is always dark (CMP-010), and so is its place on the page. */
 function Stage({ app, texts }: { app: App; texts: Texts }) {
@@ -165,7 +147,7 @@ export function DevFace({ texts }: { texts: Texts }) {
 			</Section>
 			{scaena && <Stage app={scaena} texts={texts} />}
 			<Section heading={texts.how.heading}>
-				<TitledList items={texts.how.items} columns={2} />
+				<TitledList items={texts.how.items} columns={2} icons={ICONS.how} />
 			</Section>
 		</>
 	);
