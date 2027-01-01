@@ -8,7 +8,24 @@ export const en: Messages = {
 		title: "Jotis - development and cybersecurity",
 		description:
 			"I'm Jotis. I have been programming since I was fifteen and now I also work in cybersecurity. Both are here.",
-		heading: "I'm Jotis",
+		heading: "I'm Jotis.",
+		claim: "I build apps and stop attacks.",
+		chat: {
+			you: "You",
+			sample: "A made-up conversation. If you write to me, I am the one who answers.",
+			dev: [
+				"I need to read a Markdown file without uploading it anywhere.",
+				"I made Ornatus for that. Drop the file and it never leaves your browser.",
+				"What if the thing I need does not exist?",
+				"Then I make it. Sometimes before anyone asks.",
+			],
+			security: [
+				"I got this link. Can I trust it?",
+				"Don't open it. I'll check it.",
+				"I think I already clicked...",
+				"No panic. I'll close your sessions and we'll change the password. You did well to tell me.",
+			],
+		},
 		intro: "I have been programming since I was fifteen and now I also work in cybersecurity. Both are here.",
 		faces: { label: "What you want to see", dev: "Development", security: "Cybersecurity" },
 		tools: "What I use",

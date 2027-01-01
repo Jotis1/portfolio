@@ -188,3 +188,11 @@ Fecha: 2027-01-01.
 
 - `FeaturedIcon` con `color="brand"` es un tinte suave en claro y un morado macizo en oscuro. Uno suelto queda bien, nueve seguidos pesan más que el texto. En las listas va `modern` en gris.
 - No hay una pieza para un trabajo o un estudio (título, sitio, años, estado). `TeamMemberCard` es de personas y `ProgressSteps`, de procesos. Se ha montado con `Card`, `FeaturedIcon` y `Badge`.
+
+## La primera pantalla
+
+Fecha: 2027-01-01.
+
+- **Bien:** `Message` funciona sin JavaScript y sirve fuera de un chat: una conversación de muestra apenas pesa (0,6 kB).
+- **Bien:** la receta de portada pide «una pieza propia, solo una». Ayudó a descartar un collage de componentes.
+- **Mejorable:** no hay receta para una web personal. La de producto se acerca, pero habla de precios y de empezar a usarlo.

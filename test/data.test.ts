@@ -6,7 +6,9 @@ import { JOBS } from "@/data/jobs";
 import { en } from "@/data/messages/en";
 import { es } from "@/data/messages/es";
 import { ALERT_STATES, CHATTERS } from "@/data/samples";
+import stamps from "@/data/share-stamps.json";
 import { fill } from "@/lib/messages";
+import { shareStamps } from "../scripts/capture-share";
 
 it("has the current job first, and only one", () => {
 	expect(JOBS[0].to).toBeUndefined();
@@ -48,6 +50,10 @@ it("has an icon, a state or a name for each thing of the lists that go in pairs"
 		expect(ALERT_STATES).toHaveLength(home.security.day.inbox.rows.length);
 		expect(CHATTERS).toHaveLength(home.dev.apps.chat.length);
 	}
+});
+
+it("has a share image of the current first screen", () => {
+	expect(stamps, "The first screen changed: run scripts/capture-share.ts").toEqual(shareStamps());
 });
 
 it("puts each value in its place of a message", () => {

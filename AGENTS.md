@@ -28,4 +28,5 @@ bun run check      # las normas de Regula que una máquina puede ver
 
 - Se siguen las [normas de Regula](https://regula.jotis.me/standards/). Su MCP está en `.mcp.json`.
 - Regula va en su beta, con la versión exacta. Todo lo que se encuentre de ella, bueno o malo, se apunta en `docs/regula-beta.md`.
+- La imagen de compartir es una captura de la primera pantalla. Si esa pantalla cambia, en textos o en diseño, se repite en el mismo cambio: `bun run build`, `bun run start` y, en otra terminal, `bun run scripts/capture-share.ts`. Una prueba avisa si cambian los textos; el diseño no lo ve nadie más.
 - Antes de crear un componente, se busca en Regula.

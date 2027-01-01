@@ -24,4 +24,5 @@ bun run check                       # las normas de Regula que una máquina pued
 - Aplicaciones: `src/data/apps.ts`
 - Herramientas de cada cara: `src/data/faces.ts`
 - Iconos de las listas: `src/data/icons.ts`
+- Imagen de compartir: `bun run scripts/capture-share.ts`, con la web arrancada, cada vez que cambie la primera pantalla
 - Textos: `src/data/messages/es.ts` y `en.ts`
