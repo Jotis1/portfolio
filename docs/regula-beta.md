@@ -98,3 +98,78 @@ Fecha: 2026-12-31.
 ### Mejorable
 
 - La etiqueta `latest` de npm sigue en 0.31.0 y la beta va aparte. `bun update --latest` baja `@jotis-me/react` y `@jotis-me/assets` de 1.0.0-beta.0 a 0.31.0 sin avisar. Hay que volver a fijar la beta a mano después de cada actualización general.
+
+## Las dos caras de la portada
+
+Fecha: 2026-12-31.
+
+### Bien
+
+- `Tabs` con `href` en todos los elementos pasa a ser una `nav` de enlaces con `aria-current`. El interruptor de caras funciona sin JavaScript y cada cara tiene su dirección, sin escribir nada propio.
+- `LaptopMockup` con `src` y `srcDark` cambia la captura con el tema y solo descarga la que se ve.
+- `LinkCard` con `preview` resuelve la tarjeta de aplicación entera, con un solo enlace.
+- `DataList` con `align="end"` sirve tal cual para un registro de «qué pasó y cómo acabó».
+- La receta de portada y las normas de composición se leen por MCP y cambian decisiones: de ahí salió quitar las tarjetas con icono.
+- Las normas corrigieron la propuesta antes de programar: BKG-003 (una captura no va en `BrowserFrame`) y TYP-001 (la letra de código no es para cifras).
+
+### Mejorable
+
+- No hay forma de dar carácter a una parte de la página sin color. BRA-003 fija el índigo y TYP-001 reserva la letra de código, así que una cara «en blanco y negro» solo puede distinguirse por lo que no lleva. Falta una norma o una receta para una misma página con dos registros.
+- `SectionHeader` está descrito para ajustes y formularios. Para una sección de contenido de una portada no hay cabecera propia, y su título (`text-lg`) queda pequeño.
+- `get_component` devuelve la ficha entera en una línea de JSON de varios miles de caracteres. Para leer solo la guía o solo las props hay que cortarla a mano.
+- No encontré una pieza para una cifra destacada sin tarjeta. `MetricCard` es una tarjeta, y no la probé: tres cajas seguidas chocaban con la guía de `Card` («si todo va en tarjetas, ninguna separa nada»). Las cifras se quedaron en una lista propia.
+
+## Repaso de todos los componentes para la portada
+
+Fecha: 2026-12-31. Se leyó la lista entera (150 componentes) buscando qué enseñaba mejor cada cosa.
+
+### Bien
+
+- La lista de `list_components` viene agrupada y con una frase por componente: se repasa entera en un rato y salen usos que buscando por nombre no salían (`StreamScene` para Scaena, `Terminal` para un juego de terminal, `CheckItem` para un registro de cosas resueltas).
+- STA-007 da una salida al «nada se mueve solo»: un componente real puede usarse solo en una portada si se puede parar. La muestra de Regula sale de ahí.
+- `BrowserFrame` tiene `theme`, para pintar su interior en oscuro aunque la página esté en claro. La muestra lo usa con un `Toggle` dentro.
+- `StreamScene` se ajusta sola al ancho de su caja, sin `ScaledPreview`.
+- `AppIcon` con `app` trae las letras y el tono de cada aplicación de la suite.
+- `Terminal` distingue comando, salida y aviso con una palabra por línea.
+
+### Mejorable
+
+- El `Toggle` esconde su `input`: en un test hay que pulsar el texto de la etiqueta, no el interruptor. Lo mismo que pasó con `RadioGroup`.
+- STA-007 pide que el componente que se usa solo «no reciba el foco ni se anuncie», pero ningún componente trae eso: hay que envolverlo en `inert` a mano y montar el botón de parar. Una pieza `Demo` que lo hiciera evitaría que cada app lo resuelva a su manera.
+- `Terminal` necesita 360 px o más: en un móvil estrecho desborda si su caja no tiene `min-width: 0`.
+- No hay `AppIcon` para una app que no es de la suite sin elegir letras y tono a mano (BRA-004), así que dos de las seis aplicaciones van sin icono.
+
+## Rehacer la portada en Design y en código
+
+Fecha: 2026-12-31.
+
+### Bien
+
+- `MetricCard`, `LineChart` y `PieChart` montan un panel de estadísticas creíble sin una línea de estilos propios.
+- La ficha de `ActivityGauge` avisa de que el reparto de un total es cosa de `PieChart`. Evitó un error.
+- La copia de Regula en Claude Design trae los componentes de verdad: el diseño y la web salen iguales.
+
+### Mejorable
+
+- (Resuelto el mismo día al sincronizar la copia.) La copia de Design iba con los nombres de antes de la beta: `type` en `Tabs` y `Badge` donde la beta usa `variant`, `variant` en `StreamScene` donde usa `type`, y `labels` en las gráficas donde usa `categories`. Con el nombre nuevo, `Tabs` y `Badge` pintan otra variante sin avisar y la gráfica rompe la página entera.
+- `LinkCard` deja 2 px entre el título y la descripción. Con un icono en el título queda pegado, y hay que meter el relleno a mano dentro de `title`.
+- `divide-secondary` y `divide-border-secondary` se parecen a `border-secondary`, pero solo uno pinta el token. El otro saca la raya en el color del texto, y nada avisa.
+- `LineChart` reserva sitio bajo el dibujo para el resultado de medir. En un panel queda un hueco que parece un error.
+
+## El panel a escala y las secciones con más cuerpo
+
+Fecha: 2026-12-31, con la copia de Design ya sincronizada.
+
+### Bien
+
+- `ScaledPreview` convierte un panel de escritorio en una pantalla en miniatura con dos números. Lo hace el CSS, sin medir nada: no hay saltos al cargar.
+- Con la copia sincronizada, los tableros usan los mismos nombres que la web.
+- `Table` pinta estados con color solo con `type: "badge"` en la columna.
+- `interactive={false}` en las gráficas quita también la pista de medir y su hueco.
+
+### Mejorable
+
+- `ScaledPreview` pide `contentHeight` a mano. Si el contenido crece, se corta por abajo sin avisar.
+- `BrowserFrame` sin `url` pone «jotis.me». En una muestra inventada parece una página real del sitio: mejor vacío.
+- El README de la copia de Design habla de las banderas de Untitled UI, pero `Jotis` no las trae: solo los iconos de línea.
+- No hay una pieza para una banda de lado a lado con otro fondo. Se ha hecho una propia con `Container` dentro.
