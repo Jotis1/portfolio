@@ -9,7 +9,7 @@ Para quien mantiene Regula. Recoge lo encontrado al hacer con ella una web real,
 
 Revisa cada punto contra el código y las normas de Regula. Di si es un fallo, si es a propósito o si no procede, y por qué. Las propuestas son ideas de quien la usa, no encargos: si hay una solución mejor o más pequeña, vale más. No cambies nada hasta que Jotis elija qué se hace.
 
-Cada punto lleva una marca:
+Cada punto, salvo los de normas, lleva una marca:
 
 - **Medido:** reproducido el 1 de enero de 2027 en una página de prueba, o leído en el paquete, en npm o en el MCP.
 - **Visto:** pasó durante el trabajo y no se ha vuelto a reproducir.
@@ -67,11 +67,55 @@ Se buscaron en el MCP antes de hacerlas a mano y el 1 de enero seguían sin esta
 29. **`prose` se llama igual que la del plugin de tipografía de Tailwind.** Visto: con los dos puestos se pisan. Propuesta: avisarlo en la guía de instalación.
 30. **`rounded-4xl` no existe.** Medido: la clase no hace nada. Si es a propósito, bastaría con decirlo en la guía de tokens.
 
+## Lo que las normas y las guías no dejaron hacer
+
+Esta parte es opinión de quien diseñó la web, con los enunciados leídos en el MCP el 1 de enero de 2027. Separa lo que parece demasiado estricto de lo que frenó con razón.
+
+La idea de fondo: casi todo está escrito para las aplicaciones de la suite, que tienen que parecerse. Una web personal tiene que hacer lo contrario, y Regula no dice qué normas se aflojan ahí.
+
+**Qué parte fue de las normas y qué parte de quien diseñó.** El primer diseño salió muy sobrio, y no todo es culpa de Regula. Lo hizo una IA (Claude), que leyó los consejos como prohibiciones:
+
+- La receta dice que sobran las tarjetas de icono, título y frase «que no enseñan nada». Se entendió que sobraban todas, y también los iconos de las listas.
+- La receta avisa de que es «un punto de partida, no una norma», y COL-002 y CPS-007 son recomendaciones (`should`). Se trataron como obligatorias.
+- Ante la duda se quitó, porque quitar nunca incumple nada y decorar sí puede.
+
+Lo último interesa a Regula: muchas normas dicen qué evitar y pocas dicen cuándo una página se ha quedado corta. Una IA que las siga al pie de la letra acabará casi siempre en lo soso. Propuesta: una norma o una lista de repaso para páginas de presentación que también avise de eso, por ejemplo cuando hay varias secciones seguidas de solo texto.
+
+### Parecen demasiado estrictas para una web de presentación
+
+31. **El color: BRA-003, COL-002 y TYP-001 juntas.** Una a una tienen sentido. Juntas dejan un índigo, casi todo gris y una sola letra con carácter.
+    - **Qué pasó:** las dos caras de la portada, desarrollo y ciberseguridad, no podían tener cada una su aire. Se probó la segunda en blanco y negro y quedó plana. Al final solo cambian el contenido y el dibujo del fondo.
+    - **Qué se propone:** que BRA-003 diga si vale para una web que no es una app de la suite, y si ahí se puede elegir otro color de marca. La herramienta ya existe: `brandCss`, que COL-009 reserva en su título para «el color de un cliente».
+32. **STA-003 no distingue una portada de una pantalla de trabajo.** «Nunca por adorno» quita también una entrada suave que ocurre una sola vez.
+    - **Qué pasó:** se fueron la cinta de logos, el contador y la entrada con desenfoque. Las dos primeras están bien quitadas. La tercera, no está tan claro.
+    - **Qué se propone:** permitir en una portada una única entrada, corta, que no retrase la lectura y que no exista con movimiento reducido. STA-007 ya hace una excepción parecida para los componentes que se usan solos.
+33. **BKG-003 trata peor al navegador que al portátil.** Una captura que sigue el tema y tiene el doble de píxeles vale en `LaptopMockup`, pero no en `BrowserFrame`.
+    - **Qué pasó:** varias de las aplicaciones enseñadas son webs, y su marco natural era el navegador. Han acabado dentro de un portátil. Rehacerlas con componentes no siempre se puede: una está detrás de un inicio de sesión y otras no usan Regula.
+    - **Qué se propone:** las mismas condiciones para los dos marcos, y que los componentes reales sean lo preferido, no lo único.
+
+### No están mal, pero dejan un hueco
+
+34. **Las guías dicen qué quitar y no con qué dar cuerpo.** La receta de portada avisa de que sobran las tarjetas de icono, título y frase. CPS-007 quita el adorno que no informa, y la guía de `Card`, las tarjetas que no separan nada.
+    - **Qué pasó:** se cumplió, y el resultado fue una página de texto plano. Jotis la vio sosa y pidió decorarla. Hubo que volver a poner iconos y tarjetas.
+    - **Qué se propone:** en la receta, dos o tres maneras buenas de presentar una lista de ideas, una experiencia o una formación.
+35. **COL-002 no dice cómo contar.** Pide no pasar de «dos o tres manchas de marca» por pantalla.
+    - **Qué pasó:** esta web la incumple ahora mismo. Las tarjetas de experiencia y formación enseñan seis `FeaturedIcon` de marca a la vez en un ordenador, y cuatro en un móvil. Se vio al escribir este informe; ninguna comprobación avisó.
+    - **Qué se propone:** aclarar si seis iconos iguales son seis manchas o un grupo, y decir en la guía de `FeaturedIcon` qué color usar cuando se repite.
+36. **TYP-003 no dice el tamaño del titular de una portada.** Da el del título de página en una app, `display-sm`, y el de una cifra. Aquí se eligió `display-lg` en móvil y `display-xl` en ordenador, a ojo.
+37. **SEO-007 no pide que la imagen de compartir esté al día.** La de esta web enseñó el diseño antiguo hasta el último cambio y nada avisó. Aquí se ha resuelto haciendo la imagen con un script y una prueba que falla si cambian los textos de la primera pantalla. Puede servir como norma o como receta.
+38. **CMP-010 obliga a cambiar la página alrededor.** Una pieza de directo va siempre en oscuro. En una tarjeta entre otras claras rompía la rejilla, y acabó en una banda propia. El resultado es mejor, pero la guía podría contarlo.
+
+### Frenaron con razón
+
+- **STA-007** obligó a poner un botón para parar la muestra que se usa sola, y a que no moleste a un lector de pantalla.
+- **CPS-010** evitó que la primera pantalla saltara al cambiar de cara.
+- **CPS-009** empujó a enseñar algo propio arriba. De ahí salió la conversación de la portada.
+- **PRF-002** paró una idea que parecía buena y añadía peso: partir cada cara en su propio archivo.
+
 ## Preguntas
 
 - **¿Es a propósito que `bg-brand-section` sea gris en oscuro?** Medido: `rgb(55, 42, 172)` en claro y `rgb(24, 24, 27)` en oscuro. Una franja de marca deja de serlo al cambiar de tema.
 - **¿Cuánto pesa Regula?** La página entera lleva 324 kB de JavaScript comprimido. Incluye Next.js, React y las gráficas de una muestra, y no se ha medido qué parte es de Regula. Interesa saber cuánto añaden `Tabs`, `Dropdown`, `Button` y `Footer` en una página casi sin interacción.
-- **¿Cómo se da carácter propio a dos partes de una misma página?** BRA-003 fija el color y TYP-001 reserva la letra de código.
 
 ## Lo que funciona y conviene no romper
 
