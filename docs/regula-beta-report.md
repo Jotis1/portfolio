@@ -62,7 +62,7 @@ Se buscaron en el MCP antes de hacerlas a mano y el 1 de enero seguían sin esta
 24. **Las comprobaciones no se publican.** Medido: el paquete no trae ninguna. Hubo que copiar nueve scripts con sus tests desde otro repositorio, y cada copia envejece por su cuenta. Fue lo que más tiempo llevó.
 25. **Esas comprobaciones dan por hecho un monorepo.** Visto. `check-package-names` falla sin `workspaces`, `check-dev` exige `turbo run` y hay rutas `apps/web` escritas a mano.
 26. **STK-005 no dice qué hace un repositorio de una sola aplicación.** Medido: se aplica a todos y solo habla de Turbo y workspaces.
-27. **`check-dev` no lee bien un README con finales de línea de Windows** y dice que no tiene comandos. Visto.
+27. **`check-dev` no lee bien los archivos con finales de línea de Windows.** Medido: con `AGENTS.md` en CRLF dice que no tiene comandos (AGT-001), y con el mismo archivo en LF pasa. Con el README ocurre igual (visto).
 28. **`get_component` devuelve la ficha entera en una línea de JSON.** Medido. Para leer solo la guía o solo las props hay que cortarla. Propuesta: poder pedir una parte.
 29. **`prose` se llama igual que la del plugin de tipografía de Tailwind.** Visto: con los dos puestos se pisan. Propuesta: avisarlo en la guía de instalación.
 30. **`rounded-4xl` no existe.** Medido: la clase no hace nada. Si es a propósito, bastaría con decirlo en la guía de tokens.
